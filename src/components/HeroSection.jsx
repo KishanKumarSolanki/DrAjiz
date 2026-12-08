@@ -77,9 +77,13 @@ export default function HeroSection({ onOpenBooking }) {
               Men aged 24–55 &middot; Private 1:1 Consultation
             </div>
 
-            <h1 className="reveal d1 font-display font-extrabold text-brand-ink text-[28px] leading-[1.16] sm:text-4xl lg:text-[42px] xl:text-[46px] tracking-tight mb-5">
-              The 30-Minute Root-Cause Consultation That Helps Indian Men{' '}
-              <span className="text-grad">
+            <h1 className="reveal d1 font-display font-extrabold text-brand-ink text-[27px] leading-[1.28] sm:text-4xl lg:text-[40px] xl:text-[44px] tracking-tight mb-5">
+              The{' '}
+              <span className="bg-[#CCFBF1] text-[#094242] px-2 py-0.5 rounded-lg box-decoration-clone border-b-2 border-brand-teal/25">
+                30-Minute Root-Cause Consultation
+              </span>{' '}
+              That Helps Indian Men{' '}
+              <span className="bg-[#CCFBF1] text-[#094242] px-2 py-0.5 rounded-lg box-decoration-clone border-b-2 border-brand-teal/25">
                 Fix Erectile Dysfunction and Premature Ejaculation Forever
               </span>{' '}
               Without Injections Or Awkward Clinic Visits.

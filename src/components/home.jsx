@@ -16,7 +16,7 @@ import VideoModal from './VideoModal';
 export default function Home() {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [videoModal, setVideoModal] = useState({ open: false, tag: '', title: '' });
+  const [videoModal, setVideoModal] = useState({ open: false, activeIndex: 0 });
 
   // Scroll reveal observer
   useEffect(() => {
@@ -69,7 +69,8 @@ export default function Home() {
   const openBookingModal = () => setBookingOpen(true);
   const closeBookingModal = () => setBookingOpen(false);
 
-  const openVideoModal = (tag, title) => setVideoModal({ open: true, tag, title });
+  const openVideoModal = (index) => setVideoModal({ open: true, activeIndex: index });
+  const selectVideoIndex = (index) => setVideoModal((prev) => ({ ...prev, activeIndex: index }));
   const closeVideoModal = () => setVideoModal((prev) => ({ ...prev, open: false }));
 
   return (
@@ -95,8 +96,8 @@ export default function Home() {
 
       <VideoModal
         open={videoModal.open}
-        tag={videoModal.tag}
-        title={videoModal.title}
+        activeIndex={videoModal.activeIndex}
+        onSelectIndex={selectVideoIndex}
         onClose={closeVideoModal}
       />
     </div>

@@ -1,4 +1,15 @@
-export default function VideoModal({ open, tag, title, onClose }) {
+import { CLIENT_TESTIMONIALS } from '../data/testimonials';
+
+export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }) {
+  const currentItem =
+    typeof activeIndex === 'number' && CLIENT_TESTIMONIALS[activeIndex]
+      ? CLIENT_TESTIMONIALS[activeIndex]
+      : null;
+
+  const hasPrev = typeof activeIndex === 'number' && activeIndex > 0;
+  const hasNext =
+    typeof activeIndex === 'number' && activeIndex < CLIENT_TESTIMONIALS.length - 1;
+
   return (
     <div
       role="dialog"
@@ -7,46 +18,87 @@ export default function VideoModal({ open, tag, title, onClose }) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className={`fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-250 ${
+      className={`fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 transition-opacity duration-250 ${
         open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
       <div
-        className={`bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden transition-transform duration-300 ease-out ${
+        className={`relative bg-slate-950 w-full h-[92dvh] sm:h-auto sm:max-h-[92vh] sm:max-w-md rounded-3xl shadow-2xl border border-white/10 overflow-hidden flex flex-col transition-transform duration-300 ease-out ${
           open ? 'translate-y-0 scale-100' : 'translate-y-6 sm:scale-[0.98]'
         }`}
       >
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-200">
-          <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-brand-teal">
-              {tag || 'Client Testimonial'}
+        {/* Top Overlay Header */}
+        <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-slate-900/95 border-b border-white/10 shrink-0">
+          <div className="min-w-0 pr-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-teal-300">
+              {currentItem?.tag || 'Client Testimonial'}
             </div>
             <h3
               id="video-modal-title"
-              className="font-display font-bold text-brand-ink text-base sm:text-lg"
+              className="font-display font-bold text-white text-sm sm:text-base truncate"
             >
-              {title || 'Client Story'}
+              {currentItem?.title || 'Client Story'}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-10 h-10 rounded-full bg-slate-100 text-slate-600 hover:text-brand-ink flex items-center justify-center cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
           >
             ✕
           </button>
         </div>
-        <div className="p-5 sm:p-6 bg-brand-bg">
-          <div className="aspect-video rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center">
-            <p className="font-display font-bold text-base sm:text-lg">
-              Client testimonial video goes here
-            </p>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-md">
-              Replace this block with your client testimonial &lt;video&gt; or YouTube/Vimeo
-              &lt;iframe&gt;.
-            </p>
+
+        {/* Full-Size Video Viewport */}
+        <div className="relative flex-1 min-h-0 bg-black flex items-center justify-center sm:aspect-[9/16]">
+          {open && currentItem ? (
+            <video
+              key={currentItem.videoSrc}
+              src={currentItem.videoSrc}
+              controls
+              autoPlay
+              playsInline
+              className="w-full h-full object-contain bg-black"
+            />
+          ) : (
+            <p className="text-sm text-slate-300">Loading video...</p>
+          )}
+        </div>
+
+        {/* Carousel Switcher inside Popup */}
+        <div className="flex items-center justify-between px-4 py-3 bg-slate-900/95 border-t border-white/10 shrink-0">
+          <button
+            type="button"
+            disabled={!hasPrev}
+            onClick={() => hasPrev && onSelectIndex(activeIndex - 1)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold disabled:opacity-35 cursor-pointer hover:bg-white/20 transition-colors"
+          >
+            &larr; Prev
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            {CLIENT_TESTIMONIALS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectIndex(idx)}
+                aria-label={`Switch to testimonial ${idx + 1}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  activeIndex === idx ? 'w-6 bg-teal-400' : 'w-2 bg-white/30'
+                }`}
+              />
+            ))}
           </div>
+
+          <button
+            type="button"
+            disabled={!hasNext}
+            onClick={() => hasNext && onSelectIndex(activeIndex + 1)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold disabled:opacity-35 cursor-pointer hover:bg-white/20 transition-colors"
+          >
+            Next &rarr;
+          </button>
         </div>
       </div>
     </div>

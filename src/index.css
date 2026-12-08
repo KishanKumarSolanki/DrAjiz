@@ -283,6 +283,15 @@ h4,
   box-shadow: inset 0 0 0 1px #0E5E5E;
 }
 
+/* Hide scrollbar for mobile carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
