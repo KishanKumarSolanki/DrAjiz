@@ -24,19 +24,32 @@ export default function OutcomesSection({ onOpenBooking }) {
           </div>
 
           <div className="relative grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-10">
-            {AFTER_CALL_OUTCOMES.map((outcome, index) => (
-              <div
-                key={outcome}
-                className={`bg-white rounded-2xl p-4 sm:p-5 border border-brand-teal/10 flex items-start gap-3.5 shadow-card ${
-                  index === AFTER_CALL_OUTCOMES.length - 1 ? 'md:col-span-2' : ''
-                }`}
-              >
-                <span className="w-6 h-6 rounded-full bg-brand-teal text-white flex items-center justify-center shrink-0 mt-0.5">
-                  <CheckIcon />
-                </span>
-                <p className="text-brand-ink font-medium text-[15px]">{outcome}</p>
-              </div>
-            ))}
+            {AFTER_CALL_OUTCOMES.map((outcome, index) => {
+              const isLast = index === AFTER_CALL_OUTCOMES.length - 1;
+              return (
+                <div
+                  key={outcome}
+                  className={`bg-white rounded-2xl p-4 sm:p-5 border border-brand-teal/10 flex items-start gap-3.5 shadow-card ${
+                    isLast ? 'md:col-span-2 md:justify-center md:items-center' : ''
+                  }`}
+                >
+                  <span
+                    className={`w-6 h-6 rounded-full bg-brand-teal text-white flex items-center justify-center shrink-0 mt-0.5 ${
+                      isLast ? 'md:mt-0' : ''
+                    }`}
+                  >
+                    <CheckIcon />
+                  </span>
+                  <p
+                    className={`text-brand-ink font-medium text-[15px] ${
+                      isLast ? 'md:text-center' : ''
+                    }`}
+                  >
+                    {outcome}
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
           <div className="relative text-center">

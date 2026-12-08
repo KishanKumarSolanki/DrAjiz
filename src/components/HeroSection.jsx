@@ -188,19 +188,21 @@ export default function HeroSection({ onOpenBooking }) {
               </div>
             </div>
           </div>
-          <div className="reveal d3 flex flex-col items-center lg:items-start">
-              <button
-                type="button"
-                onClick={onOpenBooking}
-                className="btn btn-primary w-full sm:w-auto font-display font-bold text-base sm:text-lg px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-3"
-              >
-                <span>Yes, I Want to Improve My Sexual Performance</span>
-                <ArrowIcon />
-              </button>
-              {/* <p className="mt-3 text-xs sm:text-sm text-slate-500 font-medium">
-                Takes less than a minute to request &middot; Reply on WhatsApp
-              </p> */}
-            </div>
+        </div>
+
+        {/* Hero CTA (Centered on desktop, same position on mobile across all phones) */}
+        <div className="reveal d3 mt-8 sm:mt-10 flex flex-col items-center">
+          <button
+            type="button"
+            onClick={onOpenBooking}
+            className="btn btn-primary w-full max-w-md sm:max-w-none sm:w-auto font-display font-bold text-[14.5px] min-[380px]:text-[15.5px] sm:text-lg px-5 sm:px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-2.5 sm:gap-3 text-center leading-snug"
+          >
+            <span>Yes, I Want to Improve My Sexual Performance</span>
+            <ArrowIcon />
+          </button>
+          {/* <p className="mt-3 text-xs sm:text-sm text-slate-500 font-medium">
+            Takes less than a minute to request &middot; Reply on WhatsApp
+          </p> */}
         </div>
 
         {/* Metrics */}
