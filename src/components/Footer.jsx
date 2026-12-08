@@ -46,7 +46,7 @@ export default function Footer({ onOpenBooking }) {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-slate-200/70 pt-6">
+        {/* <div className="mt-12 border-t border-slate-200/70 pt-6">
           <div className="mx-auto flex max-w-3xl items-start gap-3 rounded-2xl bg-slate-50/80 p-4 sm:mx-0">
             <svg
               className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal"
@@ -71,7 +71,7 @@ export default function Footer({ onOpenBooking }) {
           <p className="mt-6 text-center text-[11px] tracking-wide text-slate-500 sm:text-left">
             &copy; {new Date().getFullYear()} Dr. Aijaz. All rights reserved.
           </p>
-        </div>
+        </div> */}
       </div>
     </footer>
   );

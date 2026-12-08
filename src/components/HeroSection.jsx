@@ -77,26 +77,34 @@ export default function HeroSection({ onOpenBooking }) {
               Men aged 24–55 &middot; Private 1:1 Consultation
             </div>
 
-            <h1 className="reveal d1 font-display font-extrabold text-brand-ink text-[27px] leading-[1.28] sm:text-4xl lg:text-[40px] xl:text-[44px] tracking-tight mb-5">
-              The{' '}
-              <span className="bg-[#CCFBF1] text-[#094242] px-2 py-0.5 rounded-lg box-decoration-clone border-b-2 border-brand-teal/25">
-                30-Minute Root-Cause Consultation
-              </span>{' '}
-              That Helps Indian Men{' '}
-              <span className="bg-[#CCFBF1] text-[#094242] px-2 py-0.5 rounded-lg box-decoration-clone border-b-2 border-brand-teal/25">
+            <h1 className="reveal d1 font-display font-extrabold text-brand-ink text-[28px] leading-[1.16] sm:text-4xl lg:text-[42px] xl:text-[46px] tracking-tight mb-5">
+              The 30-Minute Root-Cause Consultation That Helps Indian Men{' '}
+              <span className="text-grad">
                 Fix Erectile Dysfunction and Premature Ejaculation Forever
               </span>{' '}
               Without Injections Or Awkward Clinic Visits.
             </h1>
-
-            <p className="reveal d2 text-[15px] sm:text-lg text-brand-body leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
-              In this private, confidential 1:1 consultation, I&apos;ll analyze your daily habits,
-              symptoms, and possible underlying factors, then provide you with a personalized guide
-              to help improve your erections, last longer in bed, and enjoy a more satisfying
-              intimate life.
+            <p className="reveal d2 text-[15px] sm:text-lg text-brand-ink font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
+              In this{' '}
+              <span className="font-semibold underline decoration-brand-teal decoration-2 underline-offset-4">
+                private, confidential 1:1 consultation
+              </span>
+              , I&apos;ll analyze your{' '}
+              <span className="font-semibold underline decoration-brand-teal/80 decoration-2 underline-offset-4">
+                daily habits, symptoms, and possible underlying factors
+              </span>
+              , then provide you with a{' '}
+              <span className="font-semibold underline decoration-brand-gold decoration-2 underline-offset-4">
+                personalized guide
+              </span>{' '}
+              to help{' '}
+              <span className="font-semibold underline decoration-brand-teal decoration-2 underline-offset-4">
+                improve your erections, last longer in bed, and enjoy a more satisfying intimate life
+              </span>
+              .
             </p>
 
-            <ul className="reveal d2 grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-2.5 max-w-xl sm:max-w-none mx-auto lg:mx-0 mb-8 text-left">
+            {/* <ul className="reveal d2 grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-2.5 max-w-xl sm:max-w-none mx-auto lg:mx-0 mb-8 text-left">
               {HERO_BADGES.map((label) => (
                 <li
                   key={label}
@@ -108,21 +116,9 @@ export default function HeroSection({ onOpenBooking }) {
                   {label}
                 </li>
               ))}
-            </ul>
+            </ul> */}
 
-            <div className="reveal d3 flex flex-col items-center lg:items-start">
-              <button
-                type="button"
-                onClick={onOpenBooking}
-                className="btn btn-primary w-full sm:w-auto font-display font-bold text-base sm:text-lg px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-3"
-              >
-                <span>Yes, I Want to Improve My Sexual Performance</span>
-                <ArrowIcon />
-              </button>
-              <p className="mt-3 text-xs sm:text-sm text-slate-500 font-medium">
-                Takes less than a minute to request &middot; Reply on WhatsApp
-              </p>
-            </div>
+            
           </div>
 
           {/* Right Side: Premium Image Card */}
@@ -181,16 +177,30 @@ export default function HeroSection({ onOpenBooking }) {
                       </div>
                       <div className="text-xs font-medium text-brand-teal">
                         Helping Men Since 2015 &middot; 20,000+ Guided
-                      </div>
+                      </div> 
                     </div>
                     <div className="shrink-0 px-2.5 py-1.5 rounded-xl bg-brand-mint text-brand-teal font-display font-bold text-xs">
                       30 Min
                     </div>
                   </div>
+                  
                 </div>
               </div>
             </div>
           </div>
+          <div className="reveal d3 flex flex-col items-center lg:items-start">
+              <button
+                type="button"
+                onClick={onOpenBooking}
+                className="btn btn-primary w-full sm:w-auto font-display font-bold text-base sm:text-lg px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-3"
+              >
+                <span>Yes, I Want to Improve My Sexual Performance</span>
+                <ArrowIcon />
+              </button>
+              {/* <p className="mt-3 text-xs sm:text-sm text-slate-500 font-medium">
+                Takes less than a minute to request &middot; Reply on WhatsApp
+              </p> */}
+            </div>
         </div>
 
         {/* Metrics */}

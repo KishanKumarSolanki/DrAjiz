@@ -80,7 +80,7 @@ export default function Home() {
       <main>
         <HeroSection onOpenBooking={openBookingModal} />
         <TargetConcernsSection />
-        <SelfCheckSection onOpenBooking={openBookingModal} />
+        {/* <SelfCheckSection onOpenBooking={openBookingModal} /> */}
         <ProblemSection />
         <HowItWorksSection onOpenBooking={openBookingModal} />
         <ClientTestimonialsSection onOpenVideo={openVideoModal} />
