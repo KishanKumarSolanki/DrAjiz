@@ -77,21 +77,21 @@ export default function HeroSection({ onOpenBooking }) {
               </span>{' '}
               Without Injections Or Awkward Clinic Visits.
             </h1>
-            <p className="reveal d2 text-[15px] sm:text-[18px] text-brand-ink/90 font-medium leading-[1.85] max-w-2xl mx-auto lg:mx-0">
+            <p className="reveal d2 text-[15px] sm:text-lg text-brand-body font-medium leading-[1.7] max-w-2xl mx-auto lg:mx-0">
               In this{' '}
-              <span className="font-semibold text-brand-teal bg-brand-teal/10 px-1.5 py-0.5 rounded-md box-decoration-clone">
+              <span className="text-grad font-bold">
                 private, confidential 1:1 consultation
               </span>
               , I&apos;ll analyze your{' '}
-              <span className="font-semibold text-[#0B4F6C] bg-sky-100/85 px-1.5 py-0.5 rounded-md box-decoration-clone">
+              <span className="text-grad font-bold">
                 daily habits, symptoms, and possible underlying factors
               </span>
               , then provide you with a{' '}
-              <span className="font-semibold text-[#9A6312] bg-amber-100/85 px-1.5 py-0.5 rounded-md box-decoration-clone">
+              <span className="text-grad font-bold">
                 personalized guide
               </span>{' '}
               to help{' '}
-              <span className="font-semibold text-emerald-800 bg-emerald-100/80 px-1.5 py-0.5 rounded-md box-decoration-clone">
+              <span className="font-semibold text-brand-ink">
                 improve your erections, last longer in bed, and enjoy a more satisfying intimate life
               </span>
               .

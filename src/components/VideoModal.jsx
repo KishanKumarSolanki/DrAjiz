@@ -6,9 +6,11 @@ export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }
       ? CLIENT_TESTIMONIALS[activeIndex]
       : null;
 
-  const hasPrev = typeof activeIndex === 'number' && activeIndex > 0;
-  const hasNext =
-    typeof activeIndex === 'number' && activeIndex < CLIENT_TESTIMONIALS.length - 1;
+  const total = CLIENT_TESTIMONIALS.length;
+  const hasPrev = typeof activeIndex === 'number' && total > 1;
+  const hasNext = typeof activeIndex === 'number' && total > 1;
+  const prevIndex = typeof activeIndex === 'number' ? (activeIndex - 1 + total) % total : 0;
+  const nextIndex = typeof activeIndex === 'number' ? (activeIndex + 1) % total : 0;
 
   if (!open) return null;
 
@@ -54,6 +56,7 @@ export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }
               src={currentItem.videoSrc}
               controls
               autoPlay
+              loop
               playsInline
               className="w-full h-full object-contain bg-black"
             />
@@ -67,7 +70,7 @@ export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }
           <button
             type="button"
             disabled={!hasPrev}
-            onClick={() => hasPrev && onSelectIndex(activeIndex - 1)}
+            onClick={() => hasPrev && onSelectIndex(prevIndex)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold disabled:opacity-35 cursor-pointer hover:bg-white/20 transition-colors"
           >
             &larr; Prev
@@ -90,7 +93,7 @@ export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }
           <button
             type="button"
             disabled={!hasNext}
-            onClick={() => hasNext && onSelectIndex(activeIndex + 1)}
+            onClick={() => hasNext && onSelectIndex(nextIndex)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold disabled:opacity-35 cursor-pointer hover:bg-white/20 transition-colors"
           >
             Next &rarr;

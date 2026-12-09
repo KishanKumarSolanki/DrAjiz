@@ -2,7 +2,7 @@ import { SectionEyebrow } from './Icons';
 
 export default function AboutDoctorSection() {
   return (
-    <section id="about-doctor" className="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+    <section id="about-doctor" className="pt-14 pb-8 sm:pt-20 sm:pb-12 bg-white border-y border-slate-200/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal">
           <SectionEyebrow tone="gold" className="mb-4">
@@ -17,7 +17,7 @@ export default function AboutDoctorSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[10px] lg:gap-x-5 lg:gap-y-4 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-5 lg:gap-y-4 items-stretch">
           {/* Dr. Aijaz's Pic */}
           <div className="reveal lg:col-span-3 lg:col-start-7 lg:row-start-1 relative rounded-3xl overflow-hidden bg-brand-mint border-2 border-dashed border-brand-teal/30 min-h-[260px] lg:min-h-full flex items-center justify-center">
             <div className="text-center px-4 pb-14">
@@ -170,7 +170,7 @@ export default function AboutDoctorSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-3 lg:col-start-10 lg:row-start-1 reveal d2 mt-4 lg:mt-0">
+          <div className="lg:col-span-3 lg:col-start-10 lg:row-start-1">
             <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 h-full">
 
 

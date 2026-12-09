@@ -4,15 +4,14 @@ import { SectionEyebrow } from './Icons';
 
 export default function ClientTestimonialsSection({ onOpenVideo }) {
   const trackRef = useRef(null);
+  const firstSetRef = useRef(null);
   const pausedRef = useRef(false);
   const resumeTimerRef = useRef(null);
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return undefined;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return undefined;
+    const firstSet = firstSetRef.current;
+    if (!track || !firstSet) return undefined;
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -22,13 +21,14 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const isScrollable = track.scrollWidth > track.clientWidth + 4;
-      if (isScrollable && !pausedRef.current) {
-        const halfWidth = track.scrollWidth / 2;
-        floatScroll += 28 * dt; // Gentle ~28px/s auto-scroll
+      const loopWidth = firstSet.offsetWidth;
+      const isScrollable = track.scrollWidth > track.clientWidth + 4 && loopWidth > 0;
 
-        if (halfWidth > 0 && floatScroll >= halfWidth) {
-          floatScroll -= halfWidth;
+      if (isScrollable && !pausedRef.current) {
+        floatScroll += 34 * dt; // Smooth continuous loop
+
+        if (floatScroll >= loopWidth) {
+          floatScroll -= loopWidth;
         }
         track.scrollLeft = floatScroll;
       } else {
@@ -50,19 +50,20 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
     pausedRef.current = true;
   };
 
-  const scheduleResume = (delayMs = 1500) => {
+  const scheduleResume = (delayMs = 1200) => {
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = setTimeout(() => {
       pausedRef.current = false;
     }, delayMs);
   };
 
-  const renderCard = (item, idx, extraClassName = '') => (
+  const renderCard = (item, idx, isDuplicate = false) => (
     <button
-      key={`${item.id}-${extraClassName ? 'dup' : 'orig'}`}
+      key={`${item.id}-${isDuplicate ? 'dup' : 'orig'}`}
       type="button"
+      tabIndex={isDuplicate ? -1 : undefined}
       onClick={() => onOpenVideo(idx)}
-      className={`shrink-0 w-[78%] sm:w-[58%] md:w-auto text-left group bg-brand-bg rounded-3xl overflow-hidden border border-slate-200/80 shadow-card cursor-pointer active:scale-[0.99] transition-all md:hover:-translate-y-1 flex flex-col ${extraClassName}`}
+      className="shrink-0 w-[280px] sm:w-[320px] lg:w-[360px] text-left group bg-brand-bg rounded-3xl overflow-hidden border border-slate-200/80 shadow-card cursor-pointer active:scale-[0.99] transition-all md:hover:-translate-y-1 flex flex-col"
     >
       {/* Portrait-friendly full-bleed video frame */}
       <div className="relative aspect-[4/5] w-full bg-slate-900 overflow-hidden flex items-center justify-center">
@@ -110,7 +111,7 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
   );
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+    <section className="py-16 sm:py-24 bg-white border-y border-slate-200/70 overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10 reveal">
           <SectionEyebrow tone="teal">Client Testimonials</SectionEyebrow>
@@ -122,18 +123,22 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
           </p>
         </div>
 
-        {/* Continuous slow auto-scroll track on mobile, 3-col grid on md+ */}
+        {/* Continuous seamless infinite loop across mobile & desktop */}
         <div className="reveal">
           <div
             ref={trackRef}
             onMouseEnter={pauseAutoScroll}
             onMouseLeave={() => scheduleResume(250)}
             onTouchStart={pauseAutoScroll}
-            onTouchEnd={() => scheduleResume(1500)}
-            className="no-scrollbar flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0"
+            onTouchEnd={() => scheduleResume(1200)}
+            className="no-scrollbar flex overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0"
           >
-            {CLIENT_TESTIMONIALS.map((item, idx) => renderCard(item, idx))}
-            {CLIENT_TESTIMONIALS.map((item, idx) => renderCard(item, idx, 'md:hidden'))}
+            <div ref={firstSetRef} className="flex shrink-0 gap-4 sm:gap-6 pr-4 sm:pr-6">
+              {CLIENT_TESTIMONIALS.map((item, idx) => renderCard(item, idx, false))}
+            </div>
+            <div aria-hidden="true" className="flex shrink-0 gap-4 sm:gap-6 pr-4 sm:pr-6">
+              {CLIENT_TESTIMONIALS.map((item, idx) => renderCard(item, idx, true))}
+            </div>
           </div>
         </div>
       </div>
