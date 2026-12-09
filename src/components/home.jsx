@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import AboutDoctorSection from './AboutDoctorSection';
-import BookingModal from './BookingModal';
 import ClientTestimonialsSection from './ClientTestimonialsSection';
 import Footer from './Footer';
 import HeroSection from './HeroSection';
@@ -11,7 +10,9 @@ import ProblemSection from './ProblemSection';
 import SelfCheckSection from './SelfCheckSection';
 import TargetConcernsSection from './TargetConcernsSection';
 import TopBar from './TopBar';
-import VideoModal from './VideoModal';
+
+const BookingModal = lazy(() => import('./BookingModal'));
+const VideoModal = lazy(() => import('./VideoModal'));
 
 export default function Home() {
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -80,7 +81,7 @@ export default function Home() {
       <main>
         <HeroSection onOpenBooking={openBookingModal} />
         <TargetConcernsSection />
-        {/* <SelfCheckSection onOpenBooking={openBookingModal} /> */}
+        <SelfCheckSection onOpenBooking={openBookingModal} />
         <ProblemSection />
         <HowItWorksSection onOpenBooking={openBookingModal} />
         <ClientTestimonialsSection onOpenVideo={openVideoModal} />
@@ -92,14 +93,22 @@ export default function Home() {
 
       <MobileStickyCta visible={showStickyCta} onOpenBooking={openBookingModal} />
 
-      <BookingModal open={bookingOpen} onClose={closeBookingModal} />
+      {bookingOpen && (
+        <Suspense fallback={null}>
+          <BookingModal open={bookingOpen} onClose={closeBookingModal} />
+        </Suspense>
+      )}
 
-      <VideoModal
-        open={videoModal.open}
-        activeIndex={videoModal.activeIndex}
-        onSelectIndex={selectVideoIndex}
-        onClose={closeVideoModal}
-      />
+      {videoModal.open && (
+        <Suspense fallback={null}>
+          <VideoModal
+            open={videoModal.open}
+            activeIndex={videoModal.activeIndex}
+            onSelectIndex={selectVideoIndex}
+            onClose={closeVideoModal}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

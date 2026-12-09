@@ -71,13 +71,13 @@ export default function BookingModal({ open, onClose }) {
   };
 
   const handleResetAndClose = () => {
+    setFormSuccess(false);
+    setFormError('');
+    setFormData({ name: '', age: '', phone: '', concern: '', slot: 'Morning' });
     onClose();
-    setTimeout(() => {
-      setFormSuccess(false);
-      setFormError('');
-      setFormData({ name: '', age: '', phone: '', concern: '', slot: 'Morning' });
-    }, 250);
   };
+
+  if (!open) return null;
 
   return (
     <div
@@ -87,15 +87,9 @@ export default function BookingModal({ open, onClose }) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className={`fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-250 ${
-        open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-      }`}
+      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
-      <div
-        className={`bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto transition-transform duration-300 ease-out ${
-          open ? 'translate-y-0 scale-100' : 'translate-y-6 sm:scale-[0.98]'
-        }`}
-      >
+      <div className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-6 py-4 bg-brand-mint border-b border-brand-teal/15">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-brand-teal">
@@ -123,10 +117,14 @@ export default function BookingModal({ open, onClose }) {
             <form onSubmit={handleBookingSubmit} className="space-y-4" noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-ink mb-1.5">
+                  <label
+                    htmlFor="booking-name"
+                    className="block text-xs font-semibold text-brand-ink mb-1.5"
+                  >
                     Name (or first name) *
                   </label>
                   <input
+                    id="booking-name"
                     type="text"
                     value={formData.name}
                     onChange={handleInputChange('name')}
@@ -135,10 +133,14 @@ export default function BookingModal({ open, onClose }) {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-brand-ink mb-1.5">
+                  <label
+                    htmlFor="booking-age"
+                    className="block text-xs font-semibold text-brand-ink mb-1.5"
+                  >
                     Age (24–55) *
                   </label>
                   <input
+                    id="booking-age"
                     type="number"
                     inputMode="numeric"
                     min="24"
@@ -152,7 +154,10 @@ export default function BookingModal({ open, onClose }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-ink mb-1.5">
+                <label
+                  htmlFor="booking-phone"
+                  className="block text-xs font-semibold text-brand-ink mb-1.5"
+                >
                   WhatsApp number *
                 </label>
                 <div className="flex">
@@ -160,6 +165,7 @@ export default function BookingModal({ open, onClose }) {
                     +91
                   </span>
                   <input
+                    id="booking-phone"
                     type="tel"
                     inputMode="numeric"
                     maxLength={10}
@@ -172,10 +178,15 @@ export default function BookingModal({ open, onClose }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-ink mb-1.5">
+                <label
+                  htmlFor="booking-concern"
+                  className="block text-xs font-semibold text-brand-ink mb-1.5"
+                >
                   Main concern *
                 </label>
                 <select
+                  id="booking-concern"
+                  aria-label="Main concern"
                   value={formData.concern}
                   onChange={handleInputChange('concern')}
                   className="field w-full px-4 py-3 rounded-xl border border-slate-300 text-base text-brand-ink bg-white"
@@ -190,10 +201,17 @@ export default function BookingModal({ open, onClose }) {
               </div>
 
               <div>
-                <span className="block text-xs font-semibold text-brand-ink mb-1.5">
+                <span
+                  id="booking-slot-label"
+                  className="block text-xs font-semibold text-brand-ink mb-1.5"
+                >
                   Preferred time *
                 </span>
-                <div className="grid grid-cols-3 gap-2.5">
+                <div
+                  role="radiogroup"
+                  aria-labelledby="booking-slot-label"
+                  className="grid grid-cols-3 gap-2.5"
+                >
                   {['Morning', 'Afternoon', 'Evening'].map((slot) => (
                     <label key={slot} className="chip cursor-pointer">
                       <input

@@ -2,31 +2,11 @@ import { useState } from 'react';
 import { ArrowIcon, SectionEyebrow } from './Icons';
 
 const POSSIBLE_FACTORS = [
-  {
-    id: 'lifestyle',
-    label: 'Lifestyle',
-    detail: 'Sleep quality, daily routine, smoking, alcohol, and physical activity directly affect stamina and blood flow.',
-  },
-  {
-    id: 'stress',
-    label: 'Stress',
-    detail: 'Work pressure and chronic mental fatigue raise stress hormones that interfere with normal sexual response.',
-  },
-  {
-    id: 'anxiety',
-    label: 'Anxiety',
-    detail: 'Fear of failing in bed triggers a nervous cycle that causes you to lose control or erection mid-way.',
-  },
-  {
-    id: 'health',
-    label: 'Certain Health Conditions',
-    detail: 'Blood sugar, blood pressure, hormonal balance, or circulation issues often show up first in sexual health.',
-  },
-  {
-    id: 'other',
-    label: 'Other Factors',
-    detail: 'Past failed remedies, relationship tension, or unrealistic expectations can silently compound the issue.',
-  },
+  'lifestyle',
+  'stress',
+  'anxiety',
+  'certain health conditions',
+  'other factors',
 ];
 
 const ROOT_CAUSE_STEPS = [
@@ -61,7 +41,7 @@ const ROOT_CAUSE_STEPS = [
   {
     step: 'Step 3',
     title: 'A proper, proven path to fix it',
-    desc: "And I'll give you a proper, proven path to fix it — built around your daily habits, symptoms, and underlying factors.",
+    desc: "And I'll give you a proper, proven path to fix it.",
     highlight: true,
     delayClass: 'd2',
     icon: (
@@ -75,10 +55,7 @@ const ROOT_CAUSE_STEPS = [
 ];
 
 export default function HowItWorksSection({ onOpenBooking }) {
-  const [selectedFactor, setSelectedFactor] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
-
-  const currentFactor = POSSIBLE_FACTORS[selectedFactor];
 
   return (
     <section id="how-it-works" className="py-16 sm:py-24">
@@ -92,54 +69,39 @@ export default function HowItWorksSection({ onOpenBooking }) {
             </span>
           </h2>
 
-          {/* Scannable & Interactive Cause Breakdown */}
+          {/* Scannable Cause Breakdown */}
           <div className="mt-6 rounded-3xl bg-white border border-slate-200/80 shadow-card p-5 sm:p-7 text-center">
             <p className="text-[15px] sm:text-lg font-semibold text-brand-ink">
-              ED and PE can happen for different reasons. It could be related to your:
+              ED and PE can happen for different reasons.
+            </p>
+            <p className="mt-1.5 text-[14px] sm:text-base text-brand-body font-medium">
+              It could be related to your:
             </p>
 
-            {/* Interactive Factor Pills */}
+            {/* Factor Tags */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-              {POSSIBLE_FACTORS.map((factor, idx) => {
-                const isSelected = selectedFactor === idx;
-                return (
-                  <button
-                    key={factor.id}
-                    type="button"
-                    onClick={() => setSelectedFactor(idx)}
-                    aria-pressed={isSelected}
-                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer ${
-                      isSelected
-                        ? 'bg-brand-teal text-white border-brand-teal shadow-tealGlow scale-[1.03]'
-                        : 'bg-brand-bg text-brand-ink border-slate-200 hover:border-brand-teal/40 hover:bg-brand-mint/60'
-                    }`}
-                  >
-                    {factor.label}
-                  </button>
-                );
-              })}
+              {POSSIBLE_FACTORS.map((factor) => (
+                <span
+                  key={factor}
+                  className="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border bg-brand-mint/70 text-brand-teal border-brand-teal/20 capitalize"
+                >
+                  {factor}
+                </span>
+              ))}
             </div>
 
-            {/* Live Selected Factor Insight */}
-            <div className="mt-5 rounded-2xl bg-brand-mint/75 border border-brand-teal/20 px-5 py-4 sm:px-7 sm:py-5 text-[15px] sm:text-lg text-brand-ink font-medium leading-relaxed shadow-xs">
-              <span className="font-display font-bold text-brand-teal">
-                {currentFactor.label}:
-              </span>{' '}
-              {currentFactor.detail}
-            </div>
-
-            {/* <div className="mt-4 pt-4 border-t border-slate-200/80">
+            <div className="mt-5 pt-5 border-t border-slate-200/80 space-y-2">
               <p className="text-[14px] sm:text-base text-brand-ink leading-relaxed">
                 And taking random supplements or trying another trick from YouTube will{' '}
                 <span className="font-bold underline decoration-rose-500 decoration-2 underline-offset-4">
                   never solve the actual problem
                 </span>
-                .{' '}
-                <span className="font-bold underline decoration-brand-teal decoration-2 underline-offset-4">
-                  Because you don&apos;t even know what&apos;s causing it.
-                </span>
+                .
               </p>
-            </div> */}
+              <p className="text-[14px] sm:text-base font-bold text-brand-teal">
+                Because you don&apos;t even know what&apos;s causing it.
+              </p>
+            </div>
           </div>
         </div>
 

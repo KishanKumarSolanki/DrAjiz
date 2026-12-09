@@ -10,6 +10,8 @@ export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }
   const hasNext =
     typeof activeIndex === 'number' && activeIndex < CLIENT_TESTIMONIALS.length - 1;
 
+  if (!open) return null;
+
   return (
     <div
       role="dialog"
@@ -18,15 +20,9 @@ export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className={`fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 transition-opacity duration-250 ${
-        open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-      }`}
+      className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4"
     >
-      <div
-        className={`relative bg-slate-950 w-full h-[92dvh] sm:h-auto sm:max-h-[92vh] sm:max-w-md rounded-3xl shadow-2xl border border-white/10 overflow-hidden flex flex-col transition-transform duration-300 ease-out ${
-          open ? 'translate-y-0 scale-100' : 'translate-y-6 sm:scale-[0.98]'
-        }`}
-      >
+      <div className="relative bg-slate-950 w-full h-[92dvh] sm:h-auto sm:max-h-[92vh] sm:max-w-md rounded-3xl shadow-2xl border border-white/10 overflow-hidden flex flex-col">
         {/* Top Overlay Header */}
         <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-slate-900/95 border-b border-white/10 shrink-0">
           <div className="min-w-0 pr-3">

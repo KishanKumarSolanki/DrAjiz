@@ -13,7 +13,7 @@ const TRIED_SOLUTIONS = [
   },
   {
     title: 'Online remedies',
-    subtitle: 'Generic tricks that never fix the root cause.',
+    subtitle: '',
     delayClass: 'd2',
   },
 ];
@@ -46,7 +46,7 @@ export default function ProblemSection() {
                 <h3 className="font-display font-bold text-brand-ink text-base sm:text-lg mb-1">
                   {item.title}
                 </h3>
-                <p className="text-sm text-rose-900/80">{item.subtitle}</p>
+                {item.subtitle && <p className="text-sm text-rose-900/80">{item.subtitle}</p>}
               </div>
             </div>
           ))}

@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowIcon, CheckIcon } from './Icons';
-
-const HERO_BADGES = [
-  'Fully confidential',
-  'From home, on call',
-  'No injections',
-  'No awkward clinic visits',
-];
+import { ArrowIcon } from './Icons';
 
 export default function HeroSection({ onOpenBooking }) {
   const [peopleHelped, setPeopleHelped] = useState(0);
@@ -66,9 +59,9 @@ export default function HeroSection({ onOpenBooking }) {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-14 sm:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Side: Text + CTA */}
-          <div className="lg:col-span-7 text-center lg:text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-x-12 lg:gap-y-10 items-center">
+          {/* Left Side: Text */}
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 text-center lg:text-left">
             <div className="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-teal/20 shadow-card text-[11px] sm:text-sm font-semibold text-brand-teal mb-5">
               <span className="relative flex w-2 h-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-75 animate-ping" />
@@ -84,45 +77,41 @@ export default function HeroSection({ onOpenBooking }) {
               </span>{' '}
               Without Injections Or Awkward Clinic Visits.
             </h1>
-            <p className="reveal d2 text-[15px] sm:text-lg text-brand-ink font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
+            <p className="reveal d2 text-[15px] sm:text-[18px] text-brand-ink/90 font-medium leading-[1.85] max-w-2xl mx-auto lg:mx-0">
               In this{' '}
-              <span className="font-semibold underline decoration-brand-teal decoration-2 underline-offset-4">
+              <span className="font-semibold text-brand-teal bg-brand-teal/10 px-1.5 py-0.5 rounded-md box-decoration-clone">
                 private, confidential 1:1 consultation
               </span>
               , I&apos;ll analyze your{' '}
-              <span className="font-semibold underline decoration-brand-teal/80 decoration-2 underline-offset-4">
+              <span className="font-semibold text-[#0B4F6C] bg-sky-100/85 px-1.5 py-0.5 rounded-md box-decoration-clone">
                 daily habits, symptoms, and possible underlying factors
               </span>
               , then provide you with a{' '}
-              <span className="font-semibold underline decoration-brand-gold decoration-2 underline-offset-4">
+              <span className="font-semibold text-[#9A6312] bg-amber-100/85 px-1.5 py-0.5 rounded-md box-decoration-clone">
                 personalized guide
               </span>{' '}
               to help{' '}
-              <span className="font-semibold underline decoration-brand-teal decoration-2 underline-offset-4">
+              <span className="font-semibold text-emerald-800 bg-emerald-100/80 px-1.5 py-0.5 rounded-md box-decoration-clone">
                 improve your erections, last longer in bed, and enjoy a more satisfying intimate life
               </span>
               .
             </p>
+          </div>
 
-            {/* <ul className="reveal d2 grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-2.5 max-w-xl sm:max-w-none mx-auto lg:mx-0 mb-8 text-left">
-              {HERO_BADGES.map((label) => (
-                <li
-                  key={label}
-                  className="flex items-center gap-2 text-[13px] sm:text-sm font-medium text-brand-ink bg-white/85 border border-slate-200/90 rounded-xl px-3.5 py-2.5 shadow-card"
-                >
-                  <span className="w-5 h-5 rounded-full bg-brand-mint text-brand-teal flex items-center justify-center shrink-0">
-                    <CheckIcon className="w-3 h-3" />
-                  </span>
-                  {label}
-                </li>
-              ))}
-            </ul> */}
-
-            
+          {/* Hero CTA: below text on mobile, centered across full width below columns on desktop */}
+          <div className="reveal d3 lg:col-span-12 lg:col-start-1 lg:row-start-2 flex flex-col items-center">
+            <button
+              type="button"
+              onClick={onOpenBooking}
+              className="btn btn-primary w-full max-w-md sm:max-w-none sm:w-auto font-display font-bold text-[14.5px] min-[380px]:text-[15.5px] sm:text-lg px-5 sm:px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-2.5 sm:gap-3 text-center leading-snug"
+            >
+              <span>Yes, I Want to Improve My Sexual Performance</span>
+              <ArrowIcon />
+            </button>
           </div>
 
           {/* Right Side: Premium Image Card */}
-          <div className="lg:col-span-5 reveal d2">
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 reveal d2">
             <div className="relative max-w-md mx-auto lg:max-w-none">
               <div className="absolute -inset-3 bg-gradient-to-br from-brand-teal/20 via-transparent to-amber-300/25 rounded-[32px] blur-xl" />
               <div className="relative glass rounded-[28px] p-3 shadow-soft border border-white">
@@ -177,33 +166,20 @@ export default function HeroSection({ onOpenBooking }) {
                       </div>
                       <div className="text-xs font-medium text-brand-teal">
                         Helping Men Since 2015 &middot; 20,000+ Guided
-                      </div> 
+                      </div>
                     </div>
                     <div className="shrink-0 px-2.5 py-1.5 rounded-xl bg-brand-mint text-brand-teal font-display font-bold text-xs">
                       30 Min
                     </div>
                   </div>
-                  
+
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Hero CTA (Centered on desktop, same position on mobile across all phones) */}
-        <div className="reveal d3 mt-8 sm:mt-10 flex flex-col items-center">
-          <button
-            type="button"
-            onClick={onOpenBooking}
-            className="btn btn-primary w-full max-w-md sm:max-w-none sm:w-auto font-display font-bold text-[14.5px] min-[380px]:text-[15.5px] sm:text-lg px-5 sm:px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-2.5 sm:gap-3 text-center leading-snug"
-          >
-            <span>Yes, I Want to Improve My Sexual Performance</span>
-            <ArrowIcon />
-          </button>
-          {/* <p className="mt-3 text-xs sm:text-sm text-slate-500 font-medium">
-            Takes less than a minute to request &middot; Reply on WhatsApp
-          </p> */}
-        </div>
+
 
         {/* Metrics */}
         <div

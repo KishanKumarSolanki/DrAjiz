@@ -6,26 +6,53 @@ export default function AboutDoctorSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal">
           <SectionEyebrow tone="gold" className="mb-4">
-          Your Specialist
+            Your Specialist
           </SectionEyebrow>
 
-          <h2 className="font-display font-extrabold text-[34px] sm:text-5xl text-brand-ink leading-tight">
-            Meet{' '}
+          <h2 className="font-display font-extrabold text-[28px] sm:text-4xl lg:text-5xl text-brand-ink leading-tight">
+            Meet {''}
             <span className="text-grad underline decoration-brand-teal/70 decoration-4 underline-offset-8 [text-decoration-skip-ink:none]">
               Dr. Aijaz
             </span>
           </h2>
-          <p className="font-display font-bold text-lg sm:text-2xl text-brand-ink/85 mt-3 leading-snug">
-            Helping Indian Men Overcome{' '}
-            <span className="underline decoration-brand-gold decoration-3 underline-offset-4">
-              ED &amp; PE
-            </span>{' '}
-            Since 2015
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 reveal">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[10px] lg:gap-x-5 lg:gap-y-4 items-stretch">
+          {/* Dr. Aijaz's Pic */}
+          <div className="reveal lg:col-span-3 lg:col-start-7 lg:row-start-1 relative rounded-3xl overflow-hidden bg-brand-mint border-2 border-dashed border-brand-teal/30 min-h-[260px] lg:min-h-full flex items-center justify-center">
+            <div className="text-center px-4 pb-14">
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-brand-teal/10 text-brand-teal flex items-center justify-center mb-3">
+                <svg
+                  className="w-8 h-8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                  />
+                </svg>
+              </div>
+              <p className="font-display font-bold text-brand-teal text-sm">
+                Add Dr. Aijaz&apos;s Pic
+              </p>
+              <p className="text-xs text-brand-body mt-1">Portrait photo slot</p>
+            </div>
+            <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur px-3.5 py-2.5 rounded-xl shadow-card">
+              <div className="text-[11px] font-bold text-brand-teal uppercase">
+                Photo Slot 1
+              </div>
+              <div className="text-sm font-display font-bold text-brand-ink">
+                Dr. Aijaz&apos;s Pic
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 reveal lg:pr-5 flex flex-col justify-center">
 
             <div className="space-y-3.5 text-left">
               {/* Paragraph 1 Card */}
@@ -143,41 +170,9 @@ export default function AboutDoctorSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 reveal d2">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {/* Dr. Aijaz's Pic */}
-              <div className="col-span-2 sm:col-span-1 sm:row-span-2 relative rounded-3xl overflow-hidden bg-brand-mint border-2 border-dashed border-brand-teal/30 min-h-[260px] sm:min-h-[380px] flex items-center justify-center">
-                <div className="text-center px-4 pb-14">
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-brand-teal/10 text-brand-teal flex items-center justify-center mb-3">
-                    <svg
-                      className="w-8 h-8"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-                      />
-                    </svg>
-                  </div>
-                  <p className="font-display font-bold text-brand-teal text-sm">
-                    Add Dr. Aijaz&apos;s Pic
-                  </p>
-                  <p className="text-xs text-brand-body mt-1">Portrait photo slot</p>
-                </div>
-                <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur px-3.5 py-2.5 rounded-xl shadow-card">
-                  <div className="text-[11px] font-bold text-brand-teal uppercase">
-                    Photo Slot 1
-                  </div>
-                  <div className="text-sm font-display font-bold text-brand-ink">
-                    Dr. Aijaz&apos;s Pic
-                  </div>
-                </div>
-              </div>
+          <div className="lg:col-span-3 lg:col-start-10 lg:row-start-1 reveal d2 mt-4 lg:mt-0">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 h-full">
+
 
               {/* Images of Award */}
               <div className="relative rounded-3xl overflow-hidden bg-brand-goldLight/60 border-2 border-dashed border-brand-gold/40 min-h-[160px] sm:min-h-[184px] flex items-center justify-center">
