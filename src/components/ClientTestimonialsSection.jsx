@@ -1,61 +1,9 @@
-import { useEffect, useRef } from 'react';
 import { CLIENT_TESTIMONIALS } from '../data/testimonials';
+import { useAutoScrollLoop } from '../hooks/useAutoScrollLoop';
 import { SectionEyebrow } from './Icons';
 
 export default function ClientTestimonialsSection({ onOpenVideo }) {
-  const trackRef = useRef(null);
-  const firstSetRef = useRef(null);
-  const pausedRef = useRef(false);
-  const resumeTimerRef = useRef(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    const firstSet = firstSetRef.current;
-    if (!track || !firstSet) return undefined;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-    let floatScroll = track.scrollLeft;
-
-    const step = (now) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      const loopWidth = firstSet.offsetWidth;
-      const isScrollable = track.scrollWidth > track.clientWidth + 4 && loopWidth > 0;
-
-      if (isScrollable && !pausedRef.current) {
-        floatScroll += 34 * dt; // Smooth continuous loop
-
-        if (floatScroll >= loopWidth) {
-          floatScroll -= loopWidth;
-        }
-        track.scrollLeft = floatScroll;
-      } else {
-        floatScroll = track.scrollLeft;
-      }
-
-      rafId = requestAnimationFrame(step);
-    };
-
-    rafId = requestAnimationFrame(step);
-    return () => {
-      cancelAnimationFrame(rafId);
-      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    };
-  }, []);
-
-  const pauseAutoScroll = () => {
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    pausedRef.current = true;
-  };
-
-  const scheduleResume = (delayMs = 1200) => {
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    resumeTimerRef.current = setTimeout(() => {
-      pausedRef.current = false;
-    }, delayMs);
-  };
+  const { trackRef, firstSetRef, pauseAutoScroll, scheduleResume } = useAutoScrollLoop(34);
 
   const renderCard = (item, idx, isDuplicate = false) => (
     <button
@@ -65,13 +13,13 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
       onClick={() => onOpenVideo(idx)}
       className="shrink-0 w-[280px] sm:w-[320px] lg:w-[360px] text-left group bg-brand-bg rounded-3xl overflow-hidden border border-slate-200/80 shadow-card cursor-pointer active:scale-[0.99] transition-all md:hover:-translate-y-1 flex flex-col"
     >
-      {/* Portrait-friendly full-bleed video frame */}
+      {/* Portrait-friendly full-bleed thumbnail frame */}
       <div className="relative aspect-[4/5] w-full bg-slate-900 overflow-hidden flex items-center justify-center">
-        <video
-          src={item.videoSrc}
-          preload="metadata"
-          muted
-          playsInline
+        <img
+          src={item.thumbnailSrc}
+          alt={isDuplicate ? '' : `${item.title} — ${item.subtitle}`}
+          loading="eager"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-slate-950/35" />

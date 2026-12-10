@@ -1,0 +1,93 @@
+export const GOOGLE_REVIEWS_META = {
+  businessName: 'Dr. Bagalkot',
+  rating: '4.9',
+  totalReviews: 293,
+  profileUrl: 'https://share.google/cRWBBeNmwDjEVV4W0',
+};
+
+export const GOOGLE_REVIEWS = [
+  {
+    id: 'gr-1',
+    author: 'Beera Jala',
+    rating: 5,
+    relativeTime: 'a year ago',
+    text: 'Hi Dr Bagalkot Thank you so much for giving me the confidence to get back my intimate life back again I will definitely recommend u for that thank u so much',
+  },
+  {
+    id: 'gr-2',
+    author: 'Siddu C',
+    rating: 5,
+    relativeTime: '2 years ago',
+    text: 'Thank u so much Dr Bagalkot Sexologist i had consulted for me ED and PME Problem in hospet now i really feeling very good and will definitely get married soon without any hesitation Thank you so much',
+  },
+  {
+    id: 'gr-3',
+    author: 'devappamenasagi',
+    rating: 5,
+    relativeTime: '2 years ago',
+    text: 'Thank you so much Dr Bagalkot to make me regain my strength and stamina back Im very much satisfied and even my partner too.. Thank u and I will definitely recommend u for the person who all are suffering from ED Or PE or even Infertility problem',
+  },
+  {
+    id: 'gr-4',
+    author: 'Sharanu Kirasavalagi',
+    rating: 5,
+    relativeTime: '3 years ago',
+    text: 'Hi Dr Thank you for the complete guidence throughout the treatment I have been taken treatment at gulbarga camp on 7,8 I have got very good results with progressive effect and I have not seen any side effects during the treatment thank u for the safe and effective treatment I wud definitely recommend u for infertility and sexual problems thank u Dr A D Bagalkot❤️',
+  },
+  {
+    id: 'gr-5',
+    author: 'Parama gouda',
+    rating: 5,
+    relativeTime: '2 weeks ago',
+    text: "Thank u so much Dr Bagalkot I'm very happy",
+  },
+  {
+    id: 'gr-6',
+    author: 'Niyaz Pathan',
+    rating: 5,
+    relativeTime: 'a month ago',
+    text: 'Hi I consulted in belgaum thank you so much',
+  },
+  {
+    id: 'gr-7',
+    author: 'Shekshavali Gejjelli',
+    rating: 5,
+    relativeTime: 'a month ago',
+    text: 'Thank u dr bagalkot i consulted in Hospet camp',
+  },
+  {
+    id: 'gr-8',
+    author: 'Mantu Kumar',
+    rating: 5,
+    relativeTime: '3 months ago',
+    text: "Thank you dr bagalkot I'm so happy",
+  },
+  {
+    id: 'gr-9',
+    author: 'Shivukumar Shettikar',
+    rating: 5,
+    relativeTime: '6 months ago',
+    text: 'Hi dr thank u so much i consulted in gulbarga im satisfied with consultation with you',
+  },
+  {
+    id: 'gr-10',
+    author: 'Hanamantha 123',
+    rating: 5,
+    relativeTime: 'a year ago',
+    text: 'Hi Dr Bagalkot I had consult at ur camp in Mysore Thank u so much for the satisfied consultation and treatment I will definitely recommend u for all the personal problem',
+  },
+  {
+    id: 'gr-11',
+    author: 'Devappa Shirwal',
+    rating: 5,
+    relativeTime: 'a year ago',
+    text: 'Thank u so much Dr Bagalkot I will definitely recommend you',
+  },
+  {
+    id: 'gr-12',
+    author: 'Devraj Pawar',
+    rating: 5,
+    relativeTime: '2 years ago',
+    text: "Thank you so much Dr bagalkot for improving my sexual life again I'm very much happy and satisfied with the results will definitely suggest all the people who's suffering from this problems Thank u so much 👍👍👍🤩🤩🤩😃😃😃",
+  },
+];

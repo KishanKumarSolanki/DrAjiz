@@ -120,6 +120,20 @@ h4,
   }
 }
 
+/* Hero background tool float */
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.hero-float {
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
 /* Pulse ring on play button */
 @keyframes ping2 {
   0% {
@@ -139,17 +153,6 @@ h4,
   border-radius: 9999px;
   border: 2px solid rgba(255, 255, 255, 0.72);
   animation: ping2 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-}
-
-/* Video card hover */
-.video-card {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-}
-@media (hover: hover) {
-  .video-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 30px 60px -24px rgba(14, 94, 94, 0.35);
-  }
 }
 
 /* Form field focus */

@@ -5,6 +5,7 @@ const POSSIBLE_FACTORS = [
   'lifestyle',
   'stress',
   'anxiety',
+  'Psychologist',
   'certain health conditions',
   'other factors',
 ];

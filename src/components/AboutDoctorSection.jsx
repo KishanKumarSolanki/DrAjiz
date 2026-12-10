@@ -10,9 +10,9 @@ export default function AboutDoctorSection() {
           </SectionEyebrow>
 
           <h2 className="font-display font-extrabold text-[28px] sm:text-4xl lg:text-5xl text-brand-ink leading-tight">
-            Meet {''}
+            Meet{' '}
             <span className="text-grad underline decoration-brand-teal/70 decoration-4 underline-offset-8 [text-decoration-skip-ink:none]">
-              Dr. Aijaz
+              A.D. Bagalkot
             </span>
           </h2>
         </div>

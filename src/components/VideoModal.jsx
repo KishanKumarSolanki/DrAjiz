@@ -54,6 +54,7 @@ export default function VideoModal({ open, activeIndex, onSelectIndex, onClose }
             <video
               key={currentItem.videoSrc}
               src={currentItem.videoSrc}
+              poster={currentItem.thumbnailSrc}
               controls
               autoPlay
               loop

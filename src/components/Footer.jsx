@@ -41,37 +41,10 @@ export default function Footer({ onOpenBooking }) {
               className="btn btn-primary mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-display text-sm font-bold shadow-tealGlow transition duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
             >
               <span>Take Back Control of My Sex Life</span>
-              <ArrowIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
+              <ArrowIcon className="h-4 w-4 shrink-0" />
             </button>
           </div>
         </div>
-
-        {/* <div className="mt-12 border-t border-slate-200/70 pt-6">
-          <div className="mx-auto flex max-w-3xl items-start gap-3 rounded-2xl bg-slate-50/80 p-4 sm:mx-0">
-            <svg
-              className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 9v4m0 4h.01M10.3 3.9 1.8 18.5A1.7 1.7 0 0 0 3.3 21h17.4a1.7 1.7 0 0 0 1.5-2.5L13.7 3.9a2 2 0 0 0-3.4 0Z"
-              />
-            </svg>
-            <p className="text-xs leading-6 text-slate-600">
-              This online consultation does not replace an in-person medical examination. Seek urgent
-              care for chest pain, fainting, or sudden severe symptoms.
-            </p>
-          </div>
-
-          <p className="mt-6 text-center text-[11px] tracking-wide text-slate-500 sm:text-left">
-            &copy; {new Date().getFullYear()} Dr. Aijaz. All rights reserved.
-          </p>
-        </div> */}
       </div>
     </footer>
   );

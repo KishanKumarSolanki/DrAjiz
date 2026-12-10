@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import AboutDoctorSection from './AboutDoctorSection';
 import ClientTestimonialsSection from './ClientTestimonialsSection';
 import Footer from './Footer';
+import GoogleReviewsSection from './GoogleReviewsSection';
 import HeroSection from './HeroSection';
 import HowItWorksSection from './HowItWorksSection';
 import MobileStickyCta from './MobileStickyCta';
@@ -80,11 +81,12 @@ export default function Home() {
 
       <main>
         <HeroSection onOpenBooking={openBookingModal} />
+        <ClientTestimonialsSection onOpenVideo={openVideoModal} />
+        <GoogleReviewsSection />
         <TargetConcernsSection />
         <SelfCheckSection onOpenBooking={openBookingModal} />
         <ProblemSection />
         <HowItWorksSection onOpenBooking={openBookingModal} />
-        <ClientTestimonialsSection onOpenVideo={openVideoModal} />
         <OutcomesSection onOpenBooking={openBookingModal} />
         <AboutDoctorSection />
       </main>
