@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowIcon, SectionEyebrow } from './Icons';
 
 const POSSIBLE_FACTORS = [
@@ -56,8 +55,6 @@ const ROOT_CAUSE_STEPS = [
 ];
 
 export default function HowItWorksSection({ onOpenBooking }) {
-  const [activeStep, setActiveStep] = useState(0);
-
   return (
     <section id="how-it-works" className="py-16 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -106,71 +103,55 @@ export default function HowItWorksSection({ onOpenBooking }) {
           </div>
         </div>
 
-        {/* Interactive 3 Steps */}
+        {/* 3 Steps (Hover-only) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-12 pt-2">
-          {ROOT_CAUSE_STEPS.map((item, idx) => {
-            const isActive = activeStep === idx;
-            return (
-              <div key={item.step} className={`reveal ${item.delayClass} flex`}>
-                <button
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  aria-pressed={isActive}
-                  className={`w-full text-left relative rounded-3xl p-6 sm:p-7 transition-all duration-300 cursor-pointer flex flex-col ${
-                    item.highlight
-                      ? 'bg-gradient-to-br from-white to-brand-goldLight/70'
-                      : 'bg-white'
-                  } ${
-                    isActive
-                      ? item.highlight
-                        ? 'border-2 border-brand-gold shadow-soft -translate-y-1'
-                        : 'border-2 border-brand-teal shadow-soft -translate-y-1'
-                      : item.highlight
-                        ? 'border border-amber-200/80 shadow-card hover:-translate-y-0.5'
-                        : 'border border-slate-200/80 shadow-card hover:-translate-y-0.5'
+          {ROOT_CAUSE_STEPS.map((item) => (
+            <div key={item.step} className={`reveal ${item.delayClass} flex`}>
+              <article
+                className={`group w-full text-left relative rounded-3xl p-6 sm:p-7 transition-all duration-300 flex flex-col shadow-card hover:shadow-soft hover:-translate-y-1 ${
+                  item.highlight
+                    ? 'bg-gradient-to-br from-white to-brand-goldLight/70 border border-amber-200/80 hover:border-brand-gold'
+                    : 'bg-white border border-slate-200/80 hover:border-brand-teal'
+                }`}
+              >
+                <div
+                  className={`absolute -top-3.5 left-6 px-3.5 py-1 rounded-full text-white text-xs font-bold font-display shadow-sm ${
+                    item.highlight ? 'bg-brand-gold' : 'bg-brand-teal'
                   }`}
                 >
+                  {item.step}
+                </div>
+
+                <div className="mt-2 mb-3">
                   <div
-                    className={`absolute -top-3.5 left-6 px-3.5 py-1 rounded-full text-white text-xs font-bold font-display shadow-sm ${
-                      item.highlight ? 'bg-brand-gold' : 'bg-brand-teal'
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-300 ${
+                      item.highlight
+                        ? 'bg-brand-goldLight text-[#8F5A0B] border border-amber-200 group-hover:bg-brand-gold group-hover:text-white group-hover:border-brand-gold'
+                        : 'bg-brand-mint text-brand-teal group-hover:bg-brand-teal group-hover:text-white'
                     }`}
                   >
-                    {item.step}
-                  </div>
-
-                  <div className="mt-2 mb-3">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                        item.highlight
-                          ? 'bg-brand-goldLight text-brand-gold border border-amber-200'
-                          : isActive
-                            ? 'bg-brand-teal text-white'
-                            : 'bg-brand-mint text-brand-teal'
-                      }`}
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
                     >
-                      <svg
-                        className="w-5 h-5"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        {item.icon}
-                      </svg>
-                    </div>
+                      {item.icon}
+                    </svg>
                   </div>
+                </div>
 
-                  <h3 className="font-display font-bold text-xl text-brand-ink mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-brand-ink/85 text-sm sm:text-base leading-relaxed font-medium">
-                    {item.desc}
-                  </p>
-                </button>
-              </div>
-            );
-          })}
+                <h3 className="font-display font-bold text-xl text-brand-ink mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-brand-ink/85 text-sm sm:text-base leading-relaxed font-medium">
+                  {item.desc}
+                </p>
+              </article>
+            </div>
+          ))}
         </div>
 
         <div className="text-center reveal">

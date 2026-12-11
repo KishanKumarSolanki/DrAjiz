@@ -89,25 +89,49 @@ export default function ProblemSection() {
           ))}
         </div>
 
-        <div className="reveal max-w-3xl mx-auto rounded-3xl bg-brand-bg border border-slate-200/80 p-6 sm:p-8 text-center shadow-card">
-          <p className="font-display font-bold text-brand-ink text-base sm:text-lg">
-            But nothing worked.
-          </p>
-          <p className="text-[15px] sm:text-lg text-brand-body leading-relaxed mt-2">
-            And every time something doesn&apos;t work, you get even more frustrated.
-          </p>
-          <div className="mt-4 text-sm sm:text-base text-brand-body space-y-1">
-            <p>You start thinking:</p>
-            <p className="font-semibold text-brand-ink italic">
-              &ldquo;Maybe one day, it will be fixed.&rdquo;
-            </p>
-            <p className="text-xs uppercase tracking-widest text-slate-400 font-semibold">Or</p>
-            <p className="font-semibold text-brand-ink italic">
-              &ldquo;Maybe the problem is with my wife.&rdquo;
-            </p>
-          </div>
-          <div className="mt-6 inline-block bg-brand-ink text-white font-display font-bold text-[15px] sm:text-xl px-6 sm:px-7 py-4 rounded-2xl shadow-soft">
-            But these are not true. You&apos;re just fooling yourself.
+        <div className="reveal max-w-5xl mx-auto rounded-3xl bg-brand-bg border border-slate-200/85 overflow-hidden shadow-card">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Image: Top on mobile, Right side on desktop */}
+            <div className="order-1 lg:order-2 lg:col-span-5 relative aspect-[4/3] lg:aspect-auto lg:min-h-full overflow-hidden bg-slate-900">
+              <img
+                src="/images/problem-callout.webp"
+                alt="Man reflecting at a table beside unused remedy bottles"
+                width={640}
+                height={480}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-[center_20%]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent"
+              />
+            </div>
+
+            {/* Text Content: Below image on mobile, Left side on desktop */}
+            <div className="order-2 lg:order-1 lg:col-span-7 p-6 sm:p-8 lg:p-10 text-center lg:text-left flex flex-col justify-center items-center lg:items-start">
+              <p className="font-display font-bold text-brand-ink text-lg sm:text-xl">
+                But nothing worked.
+              </p>
+              <p className="text-[15px] sm:text-lg text-brand-body leading-relaxed mt-2">
+                And every time something doesn&apos;t work, you get even more frustrated.
+              </p>
+              <div className="mt-4 text-sm sm:text-base text-brand-body space-y-1">
+                <p>You start thinking:</p>
+                <p className="font-semibold text-brand-ink italic">
+                  &ldquo;Maybe one day, it will be fixed.&rdquo;
+                </p>
+                <p className="text-xs uppercase tracking-widest text-slate-500 font-semibold">
+                  Or
+                </p>
+                <p className="font-semibold text-brand-ink italic">
+                  &ldquo;Maybe the problem is with my wife.&rdquo;
+                </p>
+              </div>
+              <div className="mt-6 inline-block bg-brand-ink text-white font-display font-bold text-[15px] sm:text-lg px-6 sm:px-7 py-4 rounded-2xl shadow-soft">
+                But these are not true. You&apos;re just fooling yourself.
+              </div>
+            </div>
           </div>
         </div>
       </div>

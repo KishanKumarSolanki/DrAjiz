@@ -1,3 +1,4 @@
+import { useAutoScrollLoop } from '../hooks/useAutoScrollLoop';
 import { ArrowIcon } from './Icons';
 
 const FEELING_ITEMS = [
@@ -34,6 +35,55 @@ const FEELING_ITEMS = [
 ];
 
 export default function SelfCheckSection({ onOpenBooking }) {
+  const { trackRef, firstSetRef, pauseAutoScroll, scheduleResume } = useAutoScrollLoop(28);
+
+  const renderCard = (item, idx, isDuplicate = false) => {
+    const desktopLayoutClass =
+      idx === 3
+        ? 'lg:col-span-2 lg:col-start-2'
+        : idx === 4
+          ? 'lg:col-span-2 lg:col-start-4'
+          : 'lg:col-span-2';
+
+    return (
+      <article
+        key={`${item.num}-${isDuplicate ? 'dup' : 'orig'}`}
+        className={`group relative overflow-hidden shrink-0 w-[76vw] max-w-[300px] sm:w-[320px] sm:max-w-none lg:w-auto rounded-2xl sm:rounded-[26px] bg-white border border-slate-200/85 shadow-card hover:border-brand-teal/40 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center ${
+          isDuplicate ? '' : desktopLayoutClass
+        }`}
+      >
+        {/* Top Editorial Image */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-mint">
+          <img
+            src={item.image}
+            alt={isDuplicate ? '' : item.alt}
+            width={640}
+            height={360}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent"
+          />
+        </div>
+
+        {/* Card Body */}
+        <div className="relative flex-1 w-full px-4 py-4 sm:px-7 sm:py-6 flex flex-col items-center">
+          <p className="font-display font-bold text-brand-ink text-[15px] sm:text-[17px] leading-snug">
+            {item.text}
+          </p>
+
+          {/* Bottom Subtle Accent Divider */}
+          <div className="mt-auto pt-4 sm:pt-5 w-full flex justify-center">
+            <div className="h-[2px] w-16 sm:w-20 rounded-full bg-gradient-to-r from-transparent via-brand-teal/45 to-transparent group-hover:via-brand-gold/80 transition-colors duration-300" />
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section className="relative py-16 sm:py-24 overflow-hidden">
       <div
@@ -48,51 +98,23 @@ export default function SelfCheckSection({ onOpenBooking }) {
           </h2>
         </div>
 
-        {/* 2 cards per row on mobile; 3 in top row + 2 centered in bottom row on desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-6 reveal">
-          {FEELING_ITEMS.map((item, idx) => {
-            const desktopLayoutClass =
-              idx === 3
-                ? 'lg:col-span-2 lg:col-start-2'
-                : idx === 4
-                  ? 'col-span-2 sm:max-w-[calc(50%-0.75rem)] sm:mx-auto lg:max-w-none lg:mx-0 lg:col-span-2 lg:col-start-4 w-full'
-                  : 'lg:col-span-2';
-            return (
-              <article
-                key={item.num}
-                className={`group relative overflow-hidden rounded-2xl sm:rounded-[26px] bg-white border border-slate-200/85 shadow-card hover:border-brand-teal/40 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center ${desktopLayoutClass}`}
-              >
-                {/* Top Editorial Image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-mint">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    width={640}
-                    height={360}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent"
-                  />
-                </div>
-
-                {/* Card Body */}
-                <div className="relative flex-1 w-full px-3.5 py-4 sm:px-7 sm:py-6 flex flex-col items-center">
-                  <p className="font-display font-bold text-brand-ink text-[13px] sm:text-[17px] leading-snug">
-                    {item.text}
-                  </p>
-
-                  {/* Bottom Subtle Accent Divider */}
-                  <div className="mt-auto pt-4 sm:pt-5 w-full flex justify-center">
-                    <div className="h-[2px] w-14 sm:w-20 rounded-full bg-gradient-to-r from-transparent via-brand-teal/45 to-transparent group-hover:via-brand-gold/80 transition-colors duration-300" />
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        {/* Mobile-only continuous carousel; Desktop keeps 3-top + 2-bottom centered grid */}
+        <div className="reveal">
+          <div
+            ref={trackRef}
+            onMouseEnter={pauseAutoScroll}
+            onMouseLeave={() => scheduleResume(250)}
+            onTouchStart={pauseAutoScroll}
+            onTouchEnd={() => scheduleResume(1200)}
+            className="no-scrollbar flex overflow-x-auto pb-2 -mx-4 px-4 lg:overflow-visible lg:pb-0 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-6 lg:gap-6"
+          >
+            <div ref={firstSetRef} className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-5 sm:pr-5 lg:contents">
+              {FEELING_ITEMS.map((item, idx) => renderCard(item, idx, false))}
+            </div>
+            <div aria-hidden="true" className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-5 sm:pr-5 lg:hidden">
+              {FEELING_ITEMS.map((item, idx) => renderCard(item, idx, true))}
+            </div>
+          </div>
         </div>
 
         {/* Callout card + CTA */}
@@ -112,7 +134,7 @@ export default function SelfCheckSection({ onOpenBooking }) {
                 className="btn btn-primary w-full sm:w-auto sm:min-w-[340px] font-display font-bold text-base sm:text-lg px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-3"
               >
                 <span>Yes, I Want to Improve My Sexual Performance</span>
-                <ArrowIcon />
+                {/* <ArrowIcon /> */}
               </button>
             </div>
           </div>
