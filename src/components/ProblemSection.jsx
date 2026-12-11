@@ -4,21 +4,21 @@ const TRIED_SOLUTIONS = [
   {
     title: 'Delay sprays or numbing creams',
     subtitle: "(What's the point if I can't feel anything?)",
-    image: '/images/problem-1.jpg',
+    image: '/images/problem-1.webp',
     alt: 'Unbranded delay spray bottle and numbing cream tube',
     delayClass: '',
   },
   {
     title: 'Capsules and tablets',
     subtitle: '(that give you 100 new diseases)',
-    image: '/images/problem-2.jpg',
+    image: '/images/problem-2.webp',
     alt: 'Unlabelled capsules and tablets beside a pill bottle',
     delayClass: 'd1',
   },
   {
     title: 'Online remedies',
     subtitle: '',
-    image: '/images/problem-3.jpg',
+    image: '/images/problem-3.webp',
     alt: 'Person browsing online remedies on a smartphone at night',
     delayClass: 'd2',
   },
@@ -57,6 +57,8 @@ export default function ProblemSection() {
                 <img
                   src={item.image}
                   alt={item.alt}
+                  width={640}
+                  height={360}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

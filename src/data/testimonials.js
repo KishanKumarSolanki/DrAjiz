@@ -6,7 +6,7 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #1',
     subtitle: 'Private 1:1 Root-Cause Consultation Review',
     videoSrc: '/video-output-1B601655-3F58-46D9-9031-89D8111D36C9.MOV',
-    thumbnailSrc: '/thumbnails/testimonial-1.jpg',
+    thumbnailSrc: '/thumbnails/testimonial-1.webp',
     badgeColor: 'text-brand-teal',
   },
   {
@@ -16,7 +16,7 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #2',
     subtitle: 'Confidence & Performance Recovery Story',
     videoSrc: '/video-output-5211EC8E-E8BA-4FBA-970E-CEF729874187.MOV',
-    thumbnailSrc: '/thumbnails/testimonial-2.jpg',
+    thumbnailSrc: '/thumbnails/testimonial-2.webp',
     badgeColor: 'text-brand-teal',
   },
   {
@@ -26,8 +26,8 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #3',
     subtitle: 'Lasting Results Without Sprays or Pills',
     videoSrc: '/video-output-919F8E1B-5026-4C8F-ACB9-DC334BDCFC66.MOV',
-    thumbnailSrc: '/thumbnails/testimonial-3.jpg',
-    badgeColor: 'text-brand-gold',
+    thumbnailSrc: '/thumbnails/testimonial-3.webp',
+    badgeColor: 'text-[#8F5A0B]',
   },
   {
     id: 'testimonial-4',
@@ -36,7 +36,7 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #4',
     subtitle: 'Overcoming Performance Anxiety & Stress',
     videoSrc: '/20230524_072907_Video.MP4',
-    thumbnailSrc: '/thumbnails/testimonial-4.jpg',
+    thumbnailSrc: '/thumbnails/testimonial-4.webp',
     badgeColor: 'text-brand-teal',
   },
   {
@@ -46,7 +46,7 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #5',
     subtitle: 'Root-Cause Guidance That Worked',
     videoSrc: '/videos/testimonial-5.mp4',
-    thumbnailSrc: '/thumbnails/testimonial-5.jpg',
+    thumbnailSrc: '/thumbnails/testimonial-5.webp',
     badgeColor: 'text-brand-teal',
   },
   {
@@ -56,8 +56,8 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #6',
     subtitle: 'Natural Recovery & Better Stamina',
     videoSrc: '/videos/testimonial-6.mp4',
-    thumbnailSrc: '/thumbnails/testimonial-6.jpg',
-    badgeColor: 'text-brand-gold',
+    thumbnailSrc: '/thumbnails/testimonial-6.webp',
+    badgeColor: 'text-[#8F5A0B]',
   },
   {
     id: 'testimonial-7',
@@ -66,7 +66,7 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #7',
     subtitle: 'Restored Confidence & Intimate Life',
     videoSrc: '/videos/testimonial-8.mp4',
-    thumbnailSrc: '/thumbnails/testimonial-8.jpg',
+    thumbnailSrc: '/thumbnails/testimonial-8.webp',
     badgeColor: 'text-brand-teal',
   },
   {
@@ -76,7 +76,7 @@ export const CLIENT_TESTIMONIALS = [
     title: 'Client Experience #8',
     subtitle: 'Honest Review After 1:1 Consultation',
     videoSrc: '/videos/testimonial-9.mp4',
-    thumbnailSrc: '/thumbnails/testimonial-9.jpg',
-    badgeColor: 'text-brand-gold',
+    thumbnailSrc: '/thumbnails/testimonial-9.webp',
+    badgeColor: 'text-[#8F5A0B]',
   },
 ];

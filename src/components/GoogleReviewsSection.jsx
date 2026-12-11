@@ -26,7 +26,7 @@ function GoogleLogo({ className = 'w-4 h-4 shrink-0' }) {
 
 function StarRow({ count = 5 }) {
   return (
-    <div className="flex items-center gap-0.5" aria-label={`${count} out of 5 stars`}>
+    <div role="img" className="flex items-center gap-0.5" aria-label={`${count} out of 5 stars`}>
       {Array.from({ length: count }).map((_, idx) => (
         <svg
           key={idx}
@@ -83,7 +83,7 @@ export default function GoogleReviewsSection() {
 
       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold">
         <span className="text-brand-teal">Verified Google Review</span>
-        <span className="text-brand-gold">{review.rating}.0 ★</span>
+        <span className="text-[#8F5A0B]">{review.rating}.0 ★</span>
       </div>
     </article>
   );

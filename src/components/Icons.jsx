@@ -30,8 +30,8 @@ export function CheckIcon({ className = 'w-3.5 h-3.5' }) {
 
 const EYEBROW_TONES = {
   teal: 'bg-brand-mint/90 border-brand-teal/25 text-brand-teal',
-  gold: 'bg-brand-goldLight border-brand-gold/30 text-brand-gold',
-  rose: 'bg-rose-50 border-rose-200 text-rose-600',
+  gold: 'bg-brand-goldLight border-brand-gold/30 text-[#8F5A0B]',
+  rose: 'bg-rose-50 border-rose-200 text-rose-700',
 };
 
 export function SectionEyebrow({ children, tone = 'teal', className = '' }) {

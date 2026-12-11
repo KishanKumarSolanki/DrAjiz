@@ -4,31 +4,31 @@ const FEELING_ITEMS = [
   {
     num: '01',
     text: 'Frustrated with sexual problems such as PE and ED?',
-    image: '/images/feeling-1.jpg',
+    image: '/images/feeling-1.webp',
     alt: 'Man sitting on bed feeling stressed and frustrated',
   },
   {
     num: '02',
     text: 'Challenged to enjoy sex as much as you want to?',
-    image: '/images/feeling-2.jpg',
+    image: '/images/feeling-2.webp',
     alt: 'Man standing thoughtfully near a window at dusk',
   },
   {
     num: '03',
     text: 'Afraid your sexual problems may damage your relationship?',
-    image: '/images/feeling-3.jpg',
+    image: '/images/feeling-3.webp',
     alt: 'Couple sitting apart on a sofa experiencing emotional distance',
   },
   {
     num: '04',
     text: 'Guilty and ashamed because you feel unable to satisfy your wife?',
-    image: '/images/feeling-4.jpg',
+    image: '/images/feeling-4.webp',
     alt: 'Man sitting quietly in deep thought and self-doubt',
   },
   {
     num: '05',
     text: "Avoiding intimacy because you're scared of experiencing the same problem again?",
-    image: '/images/feeling-5.jpg',
+    image: '/images/feeling-5.webp',
     alt: 'Man pausing hesitantly at a bedroom doorway at night',
   },
 ];
@@ -41,29 +41,34 @@ export default function SelfCheckSection({ onOpenBooking }) {
         className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-gradient-to-b from-brand-mint/80 to-transparent blur-3xl -z-10"
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-9 sm:mb-12 reveal">
           <h2 className="font-display font-extrabold text-[28px] sm:text-4xl text-brand-ink tracking-tight">
             Are you <span className="text-grad">feeling…</span>
           </h2>
         </div>
 
-        {/* 2 cards per row across mobile & desktop */}
-        <div className="grid grid-cols-2 gap-3.5 sm:gap-6 reveal">
+        {/* 2 cards per row on mobile; 3 in top row + 2 centered in bottom row on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-6 reveal">
           {FEELING_ITEMS.map((item, idx) => {
-            const isLast = idx === FEELING_ITEMS.length - 1;
+            const desktopLayoutClass =
+              idx === 3
+                ? 'lg:col-span-2 lg:col-start-2'
+                : idx === 4
+                  ? 'col-span-2 sm:max-w-[calc(50%-0.75rem)] sm:mx-auto lg:max-w-none lg:mx-0 lg:col-span-2 lg:col-start-4 w-full'
+                  : 'lg:col-span-2';
             return (
               <article
                 key={item.num}
-                className={`group relative overflow-hidden rounded-2xl sm:rounded-[26px] bg-white border border-slate-200/85 shadow-card hover:border-brand-teal/40 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center ${
-                  isLast ? 'col-span-2 sm:max-w-[calc(50%-0.75rem)] sm:mx-auto w-full' : ''
-                }`}
+                className={`group relative overflow-hidden rounded-2xl sm:rounded-[26px] bg-white border border-slate-200/85 shadow-card hover:border-brand-teal/40 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center ${desktopLayoutClass}`}
               >
                 {/* Top Editorial Image */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-mint">
                   <img
                     src={item.image}
                     alt={item.alt}
+                    width={640}
+                    height={360}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"

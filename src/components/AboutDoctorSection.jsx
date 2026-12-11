@@ -10,9 +10,9 @@ export default function AboutDoctorSection() {
           </SectionEyebrow>
 
           <h2 className="font-display font-extrabold text-[28px] sm:text-4xl lg:text-5xl text-brand-ink leading-tight">
-            Meet{' '}
+            Meet {' '}
             <span className="text-grad underline decoration-brand-teal/70 decoration-4 underline-offset-8 [text-decoration-skip-ink:none]">
-              A.D. Bagalkot
+              Psychologist A.D. Bagalkot
             </span>
           </h2>
         </div>
@@ -151,12 +151,12 @@ export default function AboutDoctorSection() {
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-brand-gold mb-1">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#8F5A0B] mb-1">
                     Award &amp; PhD Credentials
                   </div>
                   <p className="text-brand-ink/90 text-[14.5px] sm:text-base leading-relaxed font-medium">
                     My work was recognised with the{' '}
-                    <strong className="text-brand-gold underline decoration-brand-gold decoration-2 underline-offset-4">
+                    <strong className="text-[#8F5A0B] underline decoration-[#8F5A0B] decoration-2 underline-offset-4">
                       Pride of Karnataka Award in 2025
                     </strong>
                     . I also hold a{' '}
@@ -177,7 +177,7 @@ export default function AboutDoctorSection() {
               {/* Images of Award */}
               <div className="relative rounded-3xl overflow-hidden bg-brand-goldLight/60 border-2 border-dashed border-brand-gold/40 min-h-[160px] sm:min-h-[184px] flex items-center justify-center">
                 <div className="text-center px-3 pb-12">
-                  <div className="w-10 h-10 mx-auto rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center mb-2">
+                  <div className="w-10 h-10 mx-auto rounded-xl bg-brand-gold/15 text-[#8F5A0B] flex items-center justify-center mb-2">
                     <svg
                       className="w-5 h-5"
                       fill="none"
@@ -193,12 +193,12 @@ export default function AboutDoctorSection() {
                       />
                     </svg>
                   </div>
-                  <p className="font-display font-bold text-brand-gold text-xs">
+                  <p className="font-display font-bold text-[#8F5A0B] text-xs">
                     Add Images of Award
                   </p>
                 </div>
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-white/95 px-3 py-2 rounded-xl shadow-card">
-                  <div className="text-[10px] font-bold text-brand-gold uppercase">
+                  <div className="text-[10px] font-bold text-[#8F5A0B] uppercase">
                     Photo Slot 2
                   </div>
                   <div className="text-xs font-display font-bold text-brand-ink">

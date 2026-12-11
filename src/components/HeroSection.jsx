@@ -273,7 +273,7 @@ export default function HeroSection({ onOpenBooking }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-x-12 lg:gap-y-10 items-center">
           {/* Left Side: Text */}
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 text-center lg:text-left">
-            <div className="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-teal/20 shadow-card text-[11px] sm:text-sm font-semibold text-brand-teal mb-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-teal/20 shadow-card text-[11px] sm:text-sm font-semibold text-brand-teal mb-5">
               <span className="relative flex w-2 h-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-75 animate-ping" />
                 <span className="relative inline-flex rounded-full w-2 h-2 bg-brand-gold" />
@@ -281,14 +281,14 @@ export default function HeroSection({ onOpenBooking }) {
               Men aged 24–55 &middot; Private 1:1 Consultation
             </div>
 
-            <h1 className="reveal d1 font-display font-extrabold text-brand-ink text-[28px] leading-[1.16] sm:text-4xl lg:text-[42px] xl:text-[46px] tracking-tight mb-5">
+            <h1 className="font-display font-extrabold text-brand-ink text-[28px] leading-[1.16] sm:text-4xl lg:text-[42px] xl:text-[46px] tracking-tight mb-5">
               The 30-Minute Root-Cause Consultation That Helps Indian Men{' '}
               <span className="text-grad">
                 Fix Erectile Dysfunction and Premature Ejaculation Forever
               </span>{' '}
               Without Injections Or Awkward Clinic Visits.
             </h1>
-            <p className="reveal d2 text-[15px] sm:text-lg text-brand-body font-medium leading-[1.7] max-w-2xl mx-auto lg:mx-0">
+            <p className="text-[15px] sm:text-lg text-brand-body font-medium leading-[1.7] max-w-2xl mx-auto lg:mx-0">
               In this{' '}
               <span className="text-grad font-bold">
                 private, confidential 1:1 consultation
@@ -310,7 +310,7 @@ export default function HeroSection({ onOpenBooking }) {
           </div>
 
           {/* Hero CTA: below text on mobile, centered across full width below columns on desktop */}
-          <div className="reveal d3 lg:col-span-12 lg:col-start-1 lg:row-start-2 flex flex-col items-center">
+          <div className="lg:col-span-12 lg:col-start-1 lg:row-start-2 flex flex-col items-center">
             <button
               type="button"
               onClick={onOpenBooking}
@@ -321,7 +321,7 @@ export default function HeroSection({ onOpenBooking }) {
           </div>
 
           {/* Right Side: Premium Image Card */}
-          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 reveal d2">
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
             <div className="relative max-w-md mx-auto lg:max-w-none">
               <div className="absolute -inset-3 bg-gradient-to-br from-brand-teal/20 via-transparent to-amber-300/25 rounded-[32px] blur-xl" />
               <div className="relative glass rounded-[28px] p-3 shadow-soft border border-white">
@@ -389,7 +389,7 @@ export default function HeroSection({ onOpenBooking }) {
             </div>
           </div>
           <div className="rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-card bg-gradient-to-br from-white to-brand-goldLight">
-            <div className="font-display font-extrabold text-2xl sm:text-3xl text-brand-gold">
+            <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#8F5A0B]">
               {awardYear}
             </div>
             <div className="text-[11px] sm:text-sm font-medium text-brand-body mt-1">

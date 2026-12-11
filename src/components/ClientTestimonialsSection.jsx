@@ -18,7 +18,10 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
         <img
           src={item.thumbnailSrc}
           alt={isDuplicate ? '' : `${item.title} — ${item.subtitle}`}
-          loading="eager"
+          width={480}
+          height={600}
+          loading="lazy"
+          fetchPriority="low"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
