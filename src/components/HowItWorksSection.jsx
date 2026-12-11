@@ -65,7 +65,7 @@ export default function HowItWorksSection({ onOpenBooking }) {
           <SectionEyebrow tone="teal">The Root-Cause Approach</SectionEyebrow>
           <h2 className="font-display font-extrabold text-[26px] sm:text-4xl text-brand-ink mt-4 leading-tight">
             The longer you ignore it, the longer you&apos;ll keep struggling{' '}
-            <span className="underline decoration-brand-teal decoration-3 underline-offset-4">
+            <span className="text-brand-teal underline decoration-brand-teal/70 decoration-3 underline-offset-4">
               without knowing what&apos;s actually wrong
             </span>
           </h2>

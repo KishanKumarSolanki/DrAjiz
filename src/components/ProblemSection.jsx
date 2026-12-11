@@ -4,16 +4,22 @@ const TRIED_SOLUTIONS = [
   {
     title: 'Delay sprays or numbing creams',
     subtitle: "(What's the point if I can't feel anything?)",
+    image: '/images/problem-1.jpg',
+    alt: 'Unbranded delay spray bottle and numbing cream tube',
     delayClass: '',
   },
   {
     title: 'Capsules and tablets',
     subtitle: '(that give you 100 new diseases)',
+    image: '/images/problem-2.jpg',
+    alt: 'Unlabelled capsules and tablets beside a pill bottle',
     delayClass: 'd1',
   },
   {
     title: 'Online remedies',
     subtitle: '',
+    image: '/images/problem-3.jpg',
+    alt: 'Person browsing online remedies on a smartphone at night',
     delayClass: 'd2',
   },
 ];
@@ -25,7 +31,8 @@ export default function ProblemSection() {
         <div className="text-center max-w-2xl mx-auto mb-10 reveal">
           <SectionEyebrow tone="rose">Why Quick Fixes Fail</SectionEyebrow>
           <h2 className="font-display font-extrabold text-[26px] sm:text-4xl text-brand-ink mt-4 leading-tight">
-            You&apos;ve Tried Everything But Nothing Works
+            You&apos;ve Tried Everything{' '}
+            <span className="text-rose-600">But Nothing Works</span>
           </h2>
           <p className="text-brand-body text-[15px] sm:text-lg mt-4 leading-relaxed">
             You go on Google and YouTube looking for solutions. You watch videos, read articles,
@@ -35,20 +42,48 @@ export default function ProblemSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-10">
           {TRIED_SOLUTIONS.map((item) => (
-            <div
+            <article
               key={item.title}
-              className={`reveal ${item.delayClass} bg-rose-50/70 border border-rose-200/80 rounded-2xl p-5 sm:p-6 shadow-card flex md:block items-start gap-4`}
+              className={`group reveal ${item.delayClass} overflow-hidden bg-rose-50/85 border border-rose-200/90 rounded-2xl sm:rounded-3xl shadow-card hover:border-rose-400/70 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col`}
             >
-              <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold shrink-0 md:mb-4">
-                ✕
+              {/* Top Red Accent Bar */}
+              <div
+                aria-hidden="true"
+                className="h-1 w-full bg-gradient-to-r from-rose-500 via-rose-600 to-rose-400"
+              />
+
+              {/* Top Editorial Image with Subtle Red Overlay + Red X Badge */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-rose-950">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-rose-950/60 via-rose-900/15 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-3 left-3 w-8 h-8 rounded-xl bg-rose-600 text-white border border-rose-300/40 shadow-md flex items-center justify-center font-bold text-sm"
+                >
+                  ✕
+                </div>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-brand-ink text-base sm:text-lg mb-1">
+
+              {/* Card Text */}
+              <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                <h3 className="font-display font-bold text-rose-950 text-base sm:text-lg mb-1">
                   {item.title}
                 </h3>
-                {item.subtitle && <p className="text-sm text-rose-900/80">{item.subtitle}</p>}
+                {item.subtitle && <p className="text-sm text-rose-800/85">{item.subtitle}</p>}
+                <div className="mt-auto pt-4">
+                  <div className="h-[2px] w-16 rounded-full bg-gradient-to-r from-rose-500/70 to-transparent" />
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 

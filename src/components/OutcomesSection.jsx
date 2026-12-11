@@ -19,7 +19,8 @@ export default function OutcomesSection({ onOpenBooking }) {
           <div className="relative text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <SectionEyebrow tone="teal">What You Can Gain</SectionEyebrow>
             <h2 className="font-display font-extrabold text-[26px] sm:text-4xl text-brand-ink mt-4 leading-tight">
-              After the 30 minutes Call, your life could look like this:
+              After the 30 minutes Call,{' '}
+              <span className="text-grad">your life could look like this:</span>
             </h2>
           </div>
 

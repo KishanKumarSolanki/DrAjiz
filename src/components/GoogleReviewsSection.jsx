@@ -103,7 +103,11 @@ export default function GoogleReviewsSection() {
               <span className="text-grad">
                 {GOOGLE_REVIEWS_META.rating} / 5
               </span>{' '}
-              by {GOOGLE_REVIEWS_META.totalReviews}+ Patients on Google
+              by{' '}
+              <span className="text-brand-teal">
+                {GOOGLE_REVIEWS_META.totalReviews}+ Patients
+              </span>{' '}
+              on Google
             </h2>
           </div>
 

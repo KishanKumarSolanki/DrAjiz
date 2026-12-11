@@ -64,7 +64,8 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
         <div className="text-center max-w-2xl mx-auto mb-10 reveal">
           <SectionEyebrow tone="teal">Client Testimonials</SectionEyebrow>
           <h2 className="font-display font-extrabold text-[26px] sm:text-4xl text-brand-ink mt-4">
-            Real Stories From Clients Who Took Control
+            Real Stories From{' '}
+            <span className="text-grad">Clients Who Took Control</span>
           </h2>
           <p className="text-brand-body text-sm sm:text-base mt-3">
             Hear directly from men who found the root cause and transformed their intimate life.

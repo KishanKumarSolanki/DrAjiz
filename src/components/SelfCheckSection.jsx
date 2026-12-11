@@ -4,60 +4,32 @@ const FEELING_ITEMS = [
   {
     num: '01',
     text: 'Frustrated with sexual problems such as PE and ED?',
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="9" strokeLinecap="round" strokeLinejoin="round" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4.5" />
-        <circle cx="12" cy="16" r="0.6" fill="currentColor" stroke="none" />
-      </>
-    ),
+    image: '/images/feeling-1.jpg',
+    alt: 'Man sitting on bed feeling stressed and frustrated',
   },
   {
     num: '02',
     text: 'Challenged to enjoy sex as much as you want to?',
-    icon: (
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"
-      />
-    ),
+    image: '/images/feeling-2.jpg',
+    alt: 'Man standing thoughtfully near a window at dusk',
   },
   {
     num: '03',
     text: 'Afraid your sexual problems may damage your relationship?',
-    icon: (
-      <>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1112 6.006a5 5 0 117.5 6.572"
-        />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 7.5l-1.5 3.5 2.5 2-1 3" />
-      </>
-    ),
+    image: '/images/feeling-3.jpg',
+    alt: 'Couple sitting apart on a sofa experiencing emotional distance',
   },
   {
     num: '04',
     text: 'Guilty and ashamed because you feel unable to satisfy your wife?',
-    icon: (
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"
-      />
-    ),
+    image: '/images/feeling-4.jpg',
+    alt: 'Man sitting quietly in deep thought and self-doubt',
   },
   {
     num: '05',
     text: "Avoiding intimacy because you're scared of experiencing the same problem again?",
-    icon: (
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
-      />
-    ),
+    image: '/images/feeling-5.jpg',
+    alt: 'Man pausing hesitantly at a bedroom doorway at night',
   },
 ];
 
@@ -72,7 +44,7 @@ export default function SelfCheckSection({ onOpenBooking }) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-9 sm:mb-12 reveal">
           <h2 className="font-display font-extrabold text-[28px] sm:text-4xl text-brand-ink tracking-tight">
-            Are you feeling…
+            Are you <span className="text-grad">feeling…</span>
           </h2>
         </div>
 
@@ -87,40 +59,29 @@ export default function SelfCheckSection({ onOpenBooking }) {
                   isLast ? 'col-span-2 sm:max-w-[calc(50%-0.75rem)] sm:mx-auto w-full' : ''
                 }`}
               >
-                {/* Top luxury gradient accent bar */}
-                <div
-                  aria-hidden="true"
-                  className="h-1 w-full bg-gradient-to-r from-brand-teal via-[#1B8A86] to-brand-gold"
-                />
-
-                <div className="relative flex-1 w-full px-3.5 pt-5 pb-5 sm:px-7 sm:pt-8 sm:pb-7 flex flex-col items-center">
-                  {/* Soft ambient glow behind top icon */}
+                {/* Top Editorial Image */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-mint">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
+                  />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-brand-teal/10 blur-2xl group-hover:bg-brand-gold/15 transition-colors duration-300"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent"
                   />
+                </div>
 
-                  {/* Premium Top Icon Medallion */}
-                  <div className="relative z-10 w-13 h-13 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#167A78] via-[#0E5E5E] to-[#083A3A] text-amber-200 border border-white/20 shadow-[0_12px_26px_-8px_rgba(14,94,94,0.55)] ring-4 ring-brand-mint flex items-center justify-center group-hover:scale-105 group-hover:from-[#C98A2B] group-hover:via-[#B87A1F] group-hover:to-[#945E11] group-hover:text-white group-hover:ring-brand-goldLight transition-all duration-300">
-                    <svg
-                      className="w-6 h-6 sm:w-7 sm:h-7"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      {item.icon}
-                    </svg>
-                  </div>
-
-                  {/* Card Text */}
-                  <p className="relative z-10 mt-4 sm:mt-5 font-display font-bold text-brand-ink text-[13.5px] sm:text-[17px] leading-snug">
+                {/* Card Body */}
+                <div className="relative flex-1 w-full px-3.5 py-4 sm:px-7 sm:py-6 flex flex-col items-center">
+                  <p className="font-display font-bold text-brand-ink text-[13px] sm:text-[17px] leading-snug">
                     {item.text}
                   </p>
 
                   {/* Bottom Subtle Accent Divider */}
-                  <div className="relative z-10 mt-auto pt-4 sm:pt-5 w-full flex justify-center">
+                  <div className="mt-auto pt-4 sm:pt-5 w-full flex justify-center">
                     <div className="h-[2px] w-14 sm:w-20 rounded-full bg-gradient-to-r from-transparent via-brand-teal/45 to-transparent group-hover:via-brand-gold/80 transition-colors duration-300" />
                   </div>
                 </div>
