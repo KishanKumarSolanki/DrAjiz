@@ -76,14 +76,22 @@ export default function ClientTestimonialsSection({ onOpenVideo }) {
         </div>
 
         {/* Continuous seamless infinite loop across mobile & desktop */}
-        <div className="reveal">
+        <div className="reveal relative">
+          <div
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white to-transparent z-10"
+          />
+          <div
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent z-10"
+          />
           <div
             ref={trackRef}
             onMouseEnter={pauseAutoScroll}
             onMouseLeave={() => scheduleResume(250)}
             onTouchStart={pauseAutoScroll}
             onTouchEnd={() => scheduleResume(1200)}
-            className="no-scrollbar flex overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0"
+            className="no-scrollbar flex overflow-x-auto py-2 -mx-4 px-4 md:mx-0 md:px-0"
           >
             <div ref={firstSetRef} className="flex shrink-0 gap-4 sm:gap-6 pr-4 sm:pr-6">
               {CLIENT_TESTIMONIALS.map((item, idx) => renderCard(item, idx, false))}

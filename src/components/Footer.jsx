@@ -2,7 +2,11 @@ import { ArrowIcon } from './Icons';
 
 export default function Footer({ onOpenBooking }) {
   return (
-    <footer className="relative overflow-hidden border-t border-brand-teal/10 bg-gradient-to-b from-brand-mint/50 via-white to-white py-12 sm:py-16">
+    <footer className="relative overflow-hidden border-t border-brand-teal/15 bg-gradient-to-b from-brand-mint/60 via-white to-white py-12 sm:py-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-brand-teal/35 to-transparent"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 max-w-3xl rounded-full bg-brand-teal/10 blur-3xl"
@@ -12,7 +16,7 @@ export default function Footer({ onOpenBooking }) {
         <div className="flex flex-col items-center gap-10 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-12 sm:text-left">
           <div className="max-w-md">
             <div className="flex items-center justify-center gap-3.5 sm:justify-start">
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-teal to-brand-teal/80 font-display text-sm font-extrabold tracking-wide text-white shadow-tealGlow ring-1 ring-inset ring-white/25">
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#167A78] via-brand-teal to-[#094242] font-display text-sm font-extrabold tracking-wide text-white shadow-tealGlow ring-1 ring-inset ring-amber-300/35">
                 DA
               </div>
               <div className="text-left">
@@ -30,7 +34,11 @@ export default function Footer({ onOpenBooking }) {
             </p>
           </div>
 
-          <div className="w-full max-w-sm rounded-3xl border border-brand-teal/15 bg-white/70 p-6 shadow-[0_20px_60px_-20px_rgba(15,118,110,0.25)] backdrop-blur sm:w-auto sm:min-w-[300px]">
+          <div className="relative overflow-hidden w-full max-w-sm rounded-3xl border border-brand-teal/20 bg-white/85 p-6 shadow-[0_20px_60px_-20px_rgba(15,118,110,0.25)] backdrop-blur sm:w-auto sm:min-w-[300px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-teal via-[#1B8A86] to-brand-gold"
+            />
             <p className="font-display text-base font-bold text-brand-ink">
               Take the first step, privately.
             </p>

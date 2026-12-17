@@ -1,12 +1,54 @@
 import { ArrowIcon, SectionEyebrow } from './Icons';
 
 const POSSIBLE_FACTORS = [
-  'lifestyle',
-  'stress',
-  'anxiety',
-  'Psychologist',
-  'certain health conditions',
-  'other factors',
+  {
+    label: 'lifestyle',
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'stress',
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'anxiety',
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3a7 7 0 00-4 12.75V18a1 1 0 001 1h6a1 1 0 001-1v-2.25A7 7 0 0012 3z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Psychologist',
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5a6.5 6.5 0 00-6.5 6.5c0 2.35 1.24 4.41 3.1 5.56L9 19h6l.4-2.44A6.49 6.49 0 0018.5 11 6.5 6.5 0 0012 4.5z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'certain health conditions',
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'other factors',
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+      </svg>
+    ),
+  },
 ];
 
 const ROOT_CAUSE_STEPS = [
@@ -58,47 +100,84 @@ export default function HowItWorksSection({ onOpenBooking }) {
   return (
     <section id="how-it-works" className="py-16 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12 reveal">
+        <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-10 reveal">
           <SectionEyebrow tone="teal">The Root-Cause Approach</SectionEyebrow>
           <h2 className="font-display font-extrabold text-[26px] sm:text-4xl text-brand-ink mt-4 leading-tight">
             The longer you ignore it, the longer you&apos;ll keep struggling{' '}
-            <span className="text-brand-teal underline decoration-brand-teal/70 decoration-3 underline-offset-4">
+            <span className="text-grad">
               without knowing what&apos;s actually wrong
             </span>
           </h2>
+        </div>
 
-          {/* Scannable Cause Breakdown */}
-          <div className="mt-6 rounded-3xl bg-white border border-slate-200/80 shadow-card p-5 sm:p-7 text-center">
-            <p className="text-[15px] sm:text-lg font-semibold text-brand-ink">
-              ED and PE can happen for different reasons.
-            </p>
-            <p className="mt-1.5 text-[14px] sm:text-base text-brand-body font-medium">
-              It could be related to your:
-            </p>
+        {/* Scannable Cause Breakdown — Balanced 2-Column Split Layout */}
+        <div className="max-w-5xl mx-auto mb-10 sm:mb-12 reveal">
+          <div className="relative overflow-hidden rounded-3xl bg-white border border-slate-200/80 shadow-card p-5 sm:p-8">
+            <div
+              className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-teal via-brand-gold to-brand-teal"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-brand-mint/70 blur-3xl"
+              aria-hidden="true"
+            />
 
-            {/* Factor Tags */}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-              {POSSIBLE_FACTORS.map((factor) => (
-                <span
-                  key={factor}
-                  className="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border bg-brand-mint/70 text-brand-teal border-brand-teal/20 capitalize"
-                >
-                  {factor}
-                </span>
-              ))}
-            </div>
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-stretch">
+              {/* Left: Root-Cause Factor Matrix (2x3 / 3x2 — No Orphan Pill) */}
+              <div className="lg:col-span-7 flex flex-col justify-between text-center lg:text-left">
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-brand-ink leading-snug">
+                    ED and PE can happen for different reasons.
+                  </h3>
+                  <p className="mt-1.5 text-[14px] sm:text-base text-brand-body font-medium">
+                    It could be related to your:
+                  </p>
+                </div>
 
-            <div className="mt-5 pt-5 border-t border-slate-200/80 space-y-2">
-              <p className="text-[14px] sm:text-base text-brand-ink leading-relaxed">
-                And taking random supplements or trying another trick from YouTube will{' '}
-                <span className="font-bold underline decoration-rose-500 decoration-2 underline-offset-4">
-                  never solve the actual problem
-                </span>
-                .
-              </p>
-              <p className="text-[14px] sm:text-base font-bold text-brand-teal">
-                Because you don&apos;t even know what&apos;s causing it.
-              </p>
+                <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                  {POSSIBLE_FACTORS.map(({ label, icon }) => (
+                    <div
+                      key={label}
+                      className="group flex items-center gap-2.5 rounded-2xl border border-brand-teal/15 bg-brand-mint/50 px-3.5 py-3 text-left shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-teal/35 hover:bg-brand-mint/85 hover:shadow-soft"
+                    >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-brand-teal border border-brand-teal/15 shadow-xs transition-colors group-hover:bg-brand-teal group-hover:text-white">
+                        {icon}
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-semibold text-brand-ink capitalize leading-snug">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right: Warning / Contrast Callout Card */}
+              <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/75 via-white to-brand-mint/45 p-5 sm:p-6 shadow-soft text-left">
+                <div className="flex items-start gap-3">
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 border border-rose-200/80 mt-0.5"
+                    aria-hidden="true"
+                  >
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    </svg>
+                  </span>
+                  <p className="text-[14px] sm:text-[15px] text-brand-ink leading-relaxed font-medium">
+                    And taking random supplements or trying another trick from YouTube will{' '}
+                    <span className="font-bold text-rose-700 underline decoration-rose-500/80 decoration-2 underline-offset-4">
+                      never solve the actual problem
+                    </span>
+                    .
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-4 border-t border-rose-200/60">
+                  <p className="inline-flex items-center gap-2 rounded-xl bg-brand-teal/10 border border-brand-teal/20 px-3.5 py-2 text-[13px] sm:text-sm font-bold text-brand-teal">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-teal shrink-0" aria-hidden="true" />
+                    Because you don&apos;t even know what&apos;s causing it.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

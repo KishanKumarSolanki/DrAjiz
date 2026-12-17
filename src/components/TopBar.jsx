@@ -1,6 +1,6 @@
 export default function TopBar() {
   return (
-    <div className="bg-gradient-to-r from-[#0B4B4B] to-brand-teal text-white text-[11px] sm:text-sm py-2.5 px-4">
+    <div className="bg-gradient-to-r from-[#093A3A] via-[#0E5E5E] to-[#0B4B4B] border-b border-brand-gold/30 text-white text-[11px] sm:text-sm py-2.5 px-4 shadow-xs">
       <div className="max-w-6xl mx-auto flex items-center justify-center gap-2 font-medium tracking-wide text-center">
         <svg
           className="w-4 h-4 text-amber-300 shrink-0"

@@ -362,9 +362,10 @@ export default function HeroSection({ onOpenBooking }) {
         <div
           id="trust-metrics"
           ref={metricsRef}
-          className="reveal d3 mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
+          className="reveal d3 mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"
         >
-          <div className="glass rounded-2xl p-4 sm:p-5 border border-white shadow-card">
+          <div className="glass relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-white/90 shadow-card hover:shadow-soft hover:-translate-y-0.5 hover:border-brand-teal/25 transition-all duration-300">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand-teal/70 via-brand-teal/20 to-transparent" />
             <div className="font-display font-extrabold text-2xl sm:text-3xl text-brand-teal">
               {peopleHelped.toLocaleString('en-IN')}+
             </div>
@@ -372,7 +373,8 @@ export default function HeroSection({ onOpenBooking }) {
               People helped
             </div>
           </div>
-          <div className="glass rounded-2xl p-4 sm:p-5 border border-white shadow-card">
+          <div className="glass relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-white/90 shadow-card hover:shadow-soft hover:-translate-y-0.5 hover:border-brand-teal/25 transition-all duration-300">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand-teal/70 via-brand-teal/20 to-transparent" />
             <div className="font-display font-extrabold text-2xl sm:text-3xl text-brand-teal">
               Since {sinceYear}
             </div>
@@ -380,7 +382,8 @@ export default function HeroSection({ onOpenBooking }) {
               Clinical experience
             </div>
           </div>
-          <div className="glass rounded-2xl p-4 sm:p-5 border border-white shadow-card">
+          <div className="glass relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-white/90 shadow-card hover:shadow-soft hover:-translate-y-0.5 hover:border-brand-teal/25 transition-all duration-300">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand-ink/40 via-brand-teal/30 to-transparent" />
             <div className="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink">
               PhD
             </div>
@@ -388,7 +391,8 @@ export default function HeroSection({ onOpenBooking }) {
               Clinical Sexology
             </div>
           </div>
-          <div className="rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-card bg-gradient-to-br from-white to-brand-goldLight">
+          <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-amber-200/90 shadow-card bg-gradient-to-br from-white via-[#FEF9EE] to-brand-goldLight hover:shadow-soft hover:-translate-y-0.5 hover:border-brand-gold/50 transition-all duration-300">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand-gold via-amber-400/60 to-transparent" />
             <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#8F5A0B]">
               {awardYear}
             </div>
