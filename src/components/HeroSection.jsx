@@ -325,31 +325,12 @@ export default function HeroSection({ onOpenBooking }) {
             <div className="relative max-w-md mx-auto lg:max-w-none">
               <div className="absolute -inset-3 bg-gradient-to-br from-brand-teal/20 via-transparent to-amber-300/25 rounded-[32px] blur-xl" />
               <div className="relative glass rounded-[28px] p-3 shadow-soft border border-white">
-                <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#F0F7F6] via-white to-[#FDF6E9] border-2 border-dashed border-brand-teal/25 flex items-center justify-center p-6">
-                  <div
-                    className="absolute inset-0 opacity-[0.06]"
-                    style={{
-                      backgroundImage: 'radial-gradient(#0E5E5E 1px, transparent 1px)',
-                      backgroundSize: '20px 20px',
-                    }}
+                <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-white">
+                  <img
+                    src="/images/hero-doctor-portrait.jpg"
+                    alt="Dr. A.D. Bagalkot"
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
-
-                  <div className="relative z-10 w-24 h-24 rounded-3xl bg-brand-teal/10 text-brand-teal border border-brand-teal/20 flex items-center justify-center shadow-sm">
-                    <svg
-                      className="w-12 h-12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-                      />
-                    </svg>
-                  </div>
                 </div>
               </div>
             </div>

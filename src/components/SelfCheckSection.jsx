@@ -4,7 +4,7 @@ import { ArrowIcon } from './Icons';
 const FEELING_ITEMS = [
   {
     num: '01',
-    text: 'Frustrated with sexual problems such as PE and ED?',
+    text: 'Frustrated with sexual problems such as premature ejaculation and erectile dysfunction?',
     image: '/images/feeling-1.webp',
     alt: 'Man sitting on bed feeling stressed and frustrated',
   },

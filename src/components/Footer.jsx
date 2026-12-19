@@ -2,7 +2,7 @@ import { ArrowIcon } from './Icons';
 
 export default function Footer({ onOpenBooking }) {
   return (
-    <footer className="relative overflow-hidden border-t border-brand-teal/15 bg-gradient-to-b from-brand-mint/60 via-white to-white py-12 sm:py-16">
+    <footer className="relative overflow-hidden border-t border-brand-teal/15 bg-gradient-to-b from-brand-mint/60 via-white to-white pt-12 pb-4 sm:pt-16 sm:pb-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-brand-teal/35 to-transparent"
@@ -13,27 +13,7 @@ export default function Footer({ onOpenBooking }) {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col items-center gap-10 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-12 sm:text-left">
-          <div className="max-w-md">
-            <div className="flex items-center justify-center gap-3.5 sm:justify-start">
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#167A78] via-brand-teal to-[#094242] font-display text-sm font-extrabold tracking-wide text-white shadow-tealGlow ring-1 ring-inset ring-amber-300/35">
-                DA
-              </div>
-              <div className="text-left">
-                <p className="font-display text-lg font-bold leading-tight text-brand-ink">
-                  Dr. Aijaz
-                </p>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
-                  PhD in Clinical Sexology
-                </p>
-              </div>
-            </div>
-            <p className="mt-5 text-sm leading-7 text-brand-body">
-              Private, confidential one-to-one consultations. Your personal details stay completely
-              private.
-            </p>
-          </div>
-
+        <div className="flex flex-col items-center gap-10 text-center sm:flex-row sm:items-center sm:justify-center sm:gap-12">
           <div className="relative overflow-hidden w-full max-w-sm rounded-3xl border border-brand-teal/20 bg-white/85 p-6 shadow-[0_20px_60px_-20px_rgba(15,118,110,0.25)] backdrop-blur sm:w-auto sm:min-w-[300px]">
             <div
               aria-hidden="true"

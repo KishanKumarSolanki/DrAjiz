@@ -12,42 +12,24 @@ export default function AboutDoctorSection() {
           <h2 className="font-display font-extrabold text-[28px] sm:text-4xl lg:text-5xl text-brand-ink leading-tight">
             Meet{' '}
             <span className="text-grad">
-              Psychologist A.D. Bagalkot
+              Psychologist
+              <br />
+              A.D. Bagalkot
             </span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-5 lg:gap-y-4 items-stretch">
           {/* Dr. Aijaz's Pic */}
-          <div className="reveal lg:col-span-3 lg:col-start-7 lg:row-start-1 relative rounded-3xl overflow-hidden bg-brand-mint border-2 border-dashed border-brand-teal/30 min-h-[260px] lg:min-h-full flex items-center justify-center">
-            <div className="text-center px-4 pb-14">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-brand-teal/10 text-brand-teal flex items-center justify-center mb-3">
-                <svg
-                  className="w-8 h-8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-                  />
-                </svg>
-              </div>
-              <p className="font-display font-bold text-brand-teal text-sm">
-                Add Dr. Aijaz&apos;s Pic
-              </p>
-              <p className="text-xs text-brand-body mt-1">Portrait photo slot</p>
-            </div>
+          <div className="reveal lg:col-span-3 lg:col-start-7 lg:row-start-1 relative rounded-3xl overflow-hidden bg-brand-mint aspect-[13/12] min-h-[280px] lg:aspect-auto lg:min-h-full">
+            <img
+              src="/images/dr-aijaz-portrait.png"
+              alt="Dr. Aijaz seated in his office"
+              className="absolute inset-0 w-full h-full object-contain lg:object-cover lg:object-[center_30%]"
+            />
             <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur px-3.5 py-2.5 rounded-xl shadow-card">
-              <div className="text-[11px] font-bold text-brand-teal uppercase">
-                Photo Slot 1
-              </div>
               <div className="text-sm font-display font-bold text-brand-ink">
-                Dr. Aijaz&apos;s Pic
+                A.D. Bagalkot
               </div>
             </div>
           </div>
@@ -80,7 +62,7 @@ export default function AboutDoctorSection() {
                   <p className="text-brand-ink/90 text-[14.5px] sm:text-base leading-relaxed font-medium">
                     I&apos;m{' '}
                     <strong className="text-brand-ink underline decoration-brand-teal/80 decoration-2 underline-offset-4">
-                      Dr. Aijaz
+                      A.D. Bagalkot
                     </strong>
                     , and since{' '}
                     <strong className="text-brand-ink underline decoration-brand-teal/80 decoration-2 underline-offset-4">
@@ -198,9 +180,6 @@ export default function AboutDoctorSection() {
                   </p>
                 </div>
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-white/95 px-3 py-2 rounded-xl shadow-card">
-                  <div className="text-[10px] font-bold text-[#8F5A0B] uppercase">
-                    Photo Slot 2
-                  </div>
                   <div className="text-xs font-display font-bold text-brand-ink">
                     Pride of Karnataka Award 2025
                   </div>
@@ -208,32 +187,13 @@ export default function AboutDoctorSection() {
               </div>
 
               {/* Clinical Pic */}
-              <div className="relative rounded-3xl overflow-hidden bg-brand-mint/70 border-2 border-dashed border-brand-teal/30 min-h-[160px] sm:min-h-[184px] flex items-center justify-center">
-                <div className="text-center px-3 pb-12">
-                  <div className="w-10 h-10 mx-auto rounded-xl bg-brand-teal/15 text-brand-teal flex items-center justify-center mb-2">
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
-                      />
-                    </svg>
-                  </div>
-                  <p className="font-display font-bold text-brand-teal text-xs">
-                    Add Clinical Pic
-                  </p>
-                </div>
+              <div className="relative rounded-3xl overflow-hidden bg-brand-mint/70 min-h-[160px] sm:min-h-[184px]">
+                <img
+                  src="/images/clinic-office.jpg"
+                  alt="Consultation room at the clinic"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-white/95 px-3 py-2 rounded-xl shadow-card">
-                  <div className="text-[10px] font-bold text-brand-teal uppercase">
-                    Photo Slot 3
-                  </div>
                   <div className="text-xs font-display font-bold text-brand-ink">
                     Clinical Pic
                   </div>
