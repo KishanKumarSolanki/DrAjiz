@@ -19,9 +19,9 @@ export default function AboutDoctorSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-5 lg:gap-y-4 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-stretch">
           {/* Dr. Aijaz's Pic */}
-          <div className="reveal lg:col-span-3 lg:col-start-7 lg:row-start-1 relative rounded-3xl overflow-hidden bg-brand-mint aspect-[13/12] min-h-[280px] lg:aspect-auto lg:min-h-full">
+          <div className="reveal lg:col-span-4 lg:col-start-9 lg:row-start-1 relative rounded-3xl overflow-hidden bg-brand-mint aspect-[13/12] min-h-[280px] lg:aspect-auto lg:min-h-full">
             <img
               src="/images/dr-aijaz-portrait.png"
               alt="Dr. Aijaz seated in his office"
@@ -34,7 +34,7 @@ export default function AboutDoctorSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 reveal lg:pr-5 flex flex-col justify-center">
+          <div className="lg:col-span-8 lg:col-start-1 lg:row-start-1 reveal lg:pr-2 flex flex-col justify-center">
 
             <div className="space-y-3.5 text-left">
               {/* Paragraph 1 Card */}
@@ -152,14 +152,14 @@ export default function AboutDoctorSection() {
             </div>
           </div>
 
-          {/* Clinical Pic */}
-          <div className="reveal lg:col-span-3 lg:col-start-10 lg:row-start-1 relative rounded-3xl overflow-hidden bg-brand-mint/70 aspect-[13/12] min-h-[280px] lg:aspect-auto lg:min-h-full">
+          {/* Clinical Pic — Full-Width Showcase */}
+          <div className="reveal lg:col-span-12 relative rounded-3xl overflow-hidden bg-brand-mint/70 border border-slate-200/80 shadow-card aspect-[16/9] lg:aspect-auto lg:h-[460px]">
             <img
               src="/images/clinic-office.jpg"
               alt="Consultation room at the clinic"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
-            <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur px-3.5 py-2.5 rounded-xl shadow-card">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:min-w-[180px] bg-white/95 backdrop-blur px-4 py-2.5 rounded-xl shadow-card">
               <div className="text-sm font-display font-bold text-brand-ink">
                 Clinical Pic
               </div>
