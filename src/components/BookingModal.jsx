@@ -1,6 +1,16 @@
 import { useState } from 'react';
 
-const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || '';
+const FORM_ENDPOINT =
+  import.meta.env.VITE_FORM_ENDPOINT ||
+  'https://script.google.com/macros/s/AKfycbzkDS3aw2CADHF4SMI3EbdKyEDd60KNTeyiSQv-DxGlPInNBfjQqh_5DzEZZ9d_Z8Hl_Q/exec';
+
+const getLocalDate = () => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 
 export default function BookingModal({ open, onClose }) {
   const [formData, setFormData] = useState({
@@ -8,6 +18,7 @@ export default function BookingModal({ open, onClose }) {
     age: '',
     phone: '',
     concern: '',
+    date: '',
     slot: 'Morning',
   });
   const [formError, setFormError] = useState('');
@@ -42,6 +53,10 @@ export default function BookingModal({ open, onClose }) {
       setFormError('Please select your main concern.');
       return;
     }
+    if (!formData.date || formData.date < getLocalDate()) {
+      setFormError('Please select a consultation date that is today or later.');
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -58,6 +73,7 @@ export default function BookingModal({ open, onClose }) {
           age: numericAge,
           phone: trimmedPhone,
           concern: formData.concern,
+          date: formData.date,
           slot: formData.slot,
           source: 'modal',
           page: window.location.href,
@@ -92,7 +108,7 @@ export default function BookingModal({ open, onClose }) {
   const handleResetAndClose = () => {
     setFormSuccess(false);
     setFormError('');
-    setFormData({ name: '', age: '', phone: '', concern: '', slot: 'Morning' });
+    setFormData({ name: '', age: '', phone: '', concern: '', date: '', slot: 'Morning' });
     onClose();
   };
 
@@ -218,6 +234,24 @@ export default function BookingModal({ open, onClose }) {
                   <option>Difficulty maintaining an erection</option>
                   <option>Both ED &amp; PE</option>
                 </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="booking-date"
+                  className="block text-xs font-semibold text-brand-ink mb-1.5"
+                >
+                  Preferred consultation date *
+                </label>
+                <input
+                  id="booking-date"
+                  type="date"
+                  min={getLocalDate()}
+                  required
+                  value={formData.date}
+                  onChange={handleInputChange('date')}
+                  className="field w-full px-4 py-3 rounded-xl border border-slate-300 text-base text-brand-ink"
+                />
               </div>
 
               <div>
