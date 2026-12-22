@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || '';
 
 export default function BookingModal({ open, onClose }) {
   const [formData, setFormData] = useState({
@@ -46,25 +46,44 @@ export default function BookingModal({ open, onClose }) {
     setIsSubmitting(true);
 
     try {
-      if (FORM_ENDPOINT) {
-        await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: trimmedName,
-            age: numericAge,
-            phone: trimmedPhone,
-            concern: formData.concern,
-            slot: formData.slot,
-            source: 'modal',
-            page: window.location.href,
-            submittedAt: new Date().toISOString(),
-          }),
-        });
+      if (!FORM_ENDPOINT) {
+        throw new Error('Booking form is not connected yet. Please add the Apps Script Web App URL.');
       }
+
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: trimmedName,
+          age: numericAge,
+          phone: trimmedPhone,
+          concern: formData.concern,
+          slot: formData.slot,
+          source: 'modal',
+          page: window.location.href,
+          submittedAt: new Date().toISOString(),
+        }),
+      });
+
+      const rawText = await response.text();
+      let result = null;
+      try {
+        result = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        result = null;
+      }
+
+      if (!response.ok || !result?.ok) {
+        throw new Error(result?.error || 'Unable to save the booking.');
+      }
+
       setFormSuccess(true);
-    } catch {
-      setFormError('Something went wrong. Please try again or message us on WhatsApp.');
+    } catch (error) {
+      setFormError(
+        error instanceof Error && error.message
+          ? error.message
+          : 'Something went wrong. Please try again or message us on WhatsApp.',
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -126,6 +145,7 @@ export default function BookingModal({ open, onClose }) {
                   <input
                     id="booking-name"
                     type="text"
+                    maxLength={100}
                     value={formData.name}
                     onChange={handleInputChange('name')}
                     placeholder="e.g., Rahul"
